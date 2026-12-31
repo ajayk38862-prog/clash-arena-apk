@@ -1,2 +1,2 @@
-# clash-arena-apk
-Clash Arena Android APK build
+# Power Play
+Power Play Android APK build.

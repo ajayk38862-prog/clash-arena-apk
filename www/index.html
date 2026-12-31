@@ -135,6 +135,27 @@
       .carousel-controls button { border: 1px solid #393333; border-radius: 8px; padding: 6px 9px; background: #191719; }
       .rules-card { margin-bottom: 9px; color: #c8c0b9; font-size: 12px; line-height: 1.65; }
       .rules-card strong { color: var(--gold); }
+      .referral-card {
+        margin-top: 21px; padding: 16px; border: 1px solid #865018; border-radius: 15px;
+        background: linear-gradient(130deg, #261a10, #171719 68%);
+        box-shadow: 0 0 18px rgb(255 184 0 / 8%);
+      }
+      .referral-code-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+      .referral-code {
+        flex: 1; min-width: 130px; border: 1px dashed #b96a14; border-radius: 9px;
+        padding: 10px 12px; color: var(--gold); background: #100e0d;
+        font-size: 17px; font-weight: 950; letter-spacing: .13em;
+      }
+      .referral-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 13px 0; }
+      .referral-stat { border: 1px solid #342a22; border-radius: 9px; padding: 9px; background: #141315; }
+      .referral-stat span { display: block; color: var(--muted); font-size: 10px; }
+      .referral-stat strong { display: block; margin-top: 4px; color: #f5e5ce; font-size: 12px; }
+      .referral-form { display: flex; gap: 8px; align-items: end; }
+      .referral-form .field-label { flex: 1; margin: 0; }
+      .referral-form .field { margin-top: 6px; text-transform: uppercase; }
+      .referral-note { margin: 11px 0 0; color: #a9a19a; font-size: 10px; line-height: 1.5; }
+      .bonus-settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .bonus-settings .field-label { margin-top: 0; }
       [hidden] { display: none !important; }
       .sound-on { border-color: var(--gold); color: var(--gold); }
       dialog {
@@ -179,7 +200,7 @@
   <body>
     <main class="app">
       <header>
-        <img id="brandLogo" class="brand-mark" alt="Clash Arena logo" hidden>
+        <img id="brandLogo" class="brand-mark" alt="Power Play logo" hidden>
         <span id="brandFallback" class="brand-fallback" aria-hidden="true">⚔</span>
         <div class="brand-name">POWER <span>PLAY</span></div>
         <div class="header-actions">
@@ -214,13 +235,38 @@
         <div class="matches">
           <article class="match-card">
             <div class="match-top"><div><h3 class="match-title">Bermuda Blitz</h3><div class="match-meta">Solo · Starts in 12 min · 36 / 48</div></div><span class="live-pill">OPEN</span></div>
-            <div class="match-bottom"><span class="match-prize">Entry <strong>₹20</strong> · Prize ₹800</span><button class="primary-button join-button" data-match="Bermuda Blitz" data-entry="20">JOIN MATCH</button></div>
+            <div class="match-bottom"><span class="match-prize">Entry <strong>₹10</strong> · Prize ₹800</span><button class="primary-button join-button" data-match="Bermuda Blitz" data-entry="10">JOIN MATCH</button></div>
           </article>
           <article class="match-card">
             <div class="match-top"><div><h3 class="match-title">Factory Firestorm</h3><div class="match-meta">Squad · Starts in 28 min · 8 / 12</div></div><span class="live-pill">OPEN</span></div>
             <div class="match-bottom"><span class="match-prize">Entry <strong>₹50</strong> · Prize ₹2,000</span><button class="primary-button join-button" data-match="Factory Firestorm" data-entry="50">JOIN MATCH</button></div>
           </article>
         </div>
+
+        <section class="referral-card" aria-labelledby="referralTitle">
+          <div class="section-heading" style="margin:0">
+            <div><h2 id="referralTitle">Referral &amp; Bonus</h2><p class="section-subtitle">Invite friends to Power Play.</p></div>
+            <span class="section-tag">REWARDS</span>
+          </div>
+          <div class="referral-code-row">
+            <strong class="referral-code" id="inviteCode">PP-----</strong>
+            <button class="secondary-button" id="copyInvite" type="button">COPY</button>
+            <button class="secondary-button" id="shareInvite" type="button">SHARE</button>
+          </div>
+          <div class="referral-stats" aria-live="polite">
+            <div class="referral-stat"><span>Invites tracked</span><strong id="referralCount">0</strong></div>
+            <div class="referral-stat"><span>Welcome bonus</span><strong id="welcomeStat">Apply a code</strong></div>
+            <div class="referral-stat"><span>First match</span><strong id="firstMatchStat">Not played</strong></div>
+            <div class="referral-stat"><span>Referrer bonus</span><strong id="referrerBonusStat">Not triggered</strong></div>
+          </div>
+          <form id="referralForm" class="referral-form">
+            <label class="field-label" for="referralInput">Have an invite code?
+              <input class="field" id="referralInput" type="text" pattern="PP-[A-Z0-9]{4}" maxlength="7" placeholder="PP-AB12" autocomplete="off" required>
+            </label>
+            <button class="primary-button" id="applyReferral" type="submit">APPLY</button>
+          </form>
+          <p class="referral-note" id="referralNotice">Apply one valid-format code for the configured welcome bonus. The referrer bonus is recorded after your first match. Referral totals are local demo stats until a server is connected.</p>
+        </section>
 
         <div class="section-heading">
           <div><h2>Bundles Showcase</h2><p class="section-subtitle">Fresh looks for your next drop.</p></div>
@@ -243,10 +289,11 @@
         <article class="rules-card"><strong>Fair play:</strong> Cheats, teaming in solo modes, harassment, and match manipulation may result in removal from a match.</article>
         <article class="rules-card"><strong>Joining:</strong> Check the mode, entry amount, and start time before joining. Entry is deducted only after you confirm a match spot.</article>
         <article class="rules-card"><strong>Payments:</strong> Keep your payment reference. Deposits remain pending until verified by the payment provider; never share your UPI PIN or OTP.</article>
+        <article class="rules-card"><strong>Referrals:</strong> One invite code may be applied per local profile. Bonus values and referral activity are demo state and are not backed by a server.</article>
         <article class="rules-card"><strong>Withdrawals:</strong> Review your UPI ID and amount before submitting a request. Requests are subject to account and payment checks.</article>
         <article class="rules-card"><strong>Notice:</strong> This lobby is a front-end demonstration. Match, wallet, and request data is stored only on this device and is not connected to a tournament or payment backend.</article>
       </section>
-      <footer>Clash Arena · Play responsibly · This app is not affiliated with any game publisher.</footer>
+      <footer>Power Play · Play responsibly · This app is not affiliated with any game publisher.</footer>
     </main>
 
     <dialog id="depositDialog" aria-labelledby="depositTitle">
@@ -281,17 +328,54 @@
         <div class="dialog-header"><h2 id="adminTitle">Admin panel</h2><button class="close-button" data-close aria-label="Close">×</button></div>
         <form id="adminForm"><label class="field-label" for="adminPin">Admin PIN</label><input class="field" id="adminPin" type="password" inputmode="numeric" maxlength="4" required><div style="margin-top:14px"><button class="primary-button" type="submit">UNLOCK</button></div></form>
         <div id="adminContent" hidden>
-          <div class="notice">Demo admin view. Client-side PIN checks are not secure and cannot authorize real wallet or match changes.</div>
+          <div class="notice">Demo admin view. PIN checks and bonus settings are stored client-side and cannot authorize real wallet or match changes.</div>
           <p class="section-subtitle">Local pending deposit submissions:</p><ul id="adminDeposits" class="admin-list"></ul>
           <p class="section-subtitle">Local withdrawal requests:</p><ul id="adminWithdrawals" class="admin-list"></ul>
+          <p class="section-subtitle" id="adminReferralStats"></p>
+          <form id="bonusSettingsForm">
+            <label class="field-label">Referral bonus settings</label>
+            <div class="bonus-settings">
+              <label class="field-label" for="welcomeBonusInput">Welcome (₹)<input class="field" id="welcomeBonusInput" type="number" min="0" max="10000" step="1" required></label>
+              <label class="field-label" for="referrerBonusInput">Referrer (₹)<input class="field" id="referrerBonusInput" type="number" min="0" max="10000" step="1" required></label>
+            </div>
+            <button class="primary-button" type="submit">SAVE BONUS SETTINGS</button>
+          </form>
         </div>
       </div>
     </dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script>
       (() => {
-        const storageKey = "clash-arena-demo-v1";
-        const state = JSON.parse(localStorage.getItem(storageKey) || '{"balance":0,"deposits":[],"withdrawals":[],"joined":[]}');
+        const storageKey = "power-play-v1";
+        const savedState = JSON.parse(localStorage.getItem(storageKey) || "{}");
+        const makeReferralCode = () => {
+          const alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+          const random = new Uint8Array(4);
+          if (window.crypto?.getRandomValues) window.crypto.getRandomValues(random);
+          else for (let i = 0; i < random.length; i += 1) random[i] = Math.floor(Math.random() * 256);
+          return "PP-" + Array.from(random, (value) => alphabet[value % alphabet.length]).join("");
+        };
+        const state = {
+          ...savedState,
+          balance: Number(savedState.balance) || 0,
+          deposits: Array.isArray(savedState.deposits) ? savedState.deposits : [],
+          withdrawals: Array.isArray(savedState.withdrawals) ? savedState.withdrawals : [],
+          joined: Array.isArray(savedState.joined) ? savedState.joined : [],
+          referral: {
+            code: savedState.referral?.code || makeReferralCode(),
+            appliedCode: savedState.referral?.appliedCode || "",
+            welcomeCredited: Number(savedState.referral?.welcomeCredited) || 0,
+            referrerBonusConfigured: Number(savedState.referral?.referrerBonusConfigured) || 0,
+            referrerBonusPending: Number(savedState.referral?.referrerBonusPending) || 0,
+            firstMatchCompleted: Boolean(savedState.referral?.firstMatchCompleted),
+            referralsCount: Number(savedState.referral?.referralsCount) || 0
+          },
+          bonusSettings: {
+            welcome: Number.isInteger(savedState.bonusSettings?.welcome) ? savedState.bonusSettings.welcome : 10,
+            referrer: Number.isInteger(savedState.bonusSettings?.referrer) ? savedState.bonusSettings.referrer : 15
+          }
+        };
+        if (!/^PP-[A-Z0-9]{4}$/.test(state.referral.code)) state.referral.code = makeReferralCode();
         const wallet = document.getElementById("walletAmount");
         const toast = document.getElementById("toast");
         const money = (value) => `₹${Number(value).toFixed(2)}`;
@@ -304,6 +388,24 @@
           toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
         };
         const updateWallet = () => { wallet.textContent = money(state.balance); };
+        const renderReferral = () => {
+          document.getElementById("inviteCode").textContent = state.referral.code;
+          document.getElementById("referralCount").textContent = String(state.referral.referralsCount);
+          document.getElementById("welcomeStat").textContent = state.referral.appliedCode
+            ? `${money(state.referral.welcomeCredited)} demo credit`
+            : `${money(state.bonusSettings.welcome)} on code apply`;
+          document.getElementById("firstMatchStat").textContent = state.referral.firstMatchCompleted ? "Completed" : "Not played";
+          document.getElementById("referrerBonusStat").textContent = state.referral.firstMatchCompleted && state.referral.appliedCode
+            ? `${money(state.referral.referrerBonusPending)} pending backend`
+            : state.referral.appliedCode ? `${money(state.referral.referrerBonusConfigured)} after first match` : "Apply a code first";
+          document.getElementById("referralInput").value = state.referral.appliedCode;
+          const locked = Boolean(state.referral.appliedCode || state.referral.firstMatchCompleted);
+          document.getElementById("referralInput").disabled = locked;
+          document.getElementById("applyReferral").disabled = locked;
+          document.getElementById("referralNotice").textContent = state.referral.appliedCode
+            ? `Code ${state.referral.appliedCode} is recorded on this device. The ${money(state.referral.referrerBonusConfigured)} referrer reward becomes pending after your first match; cross-account credit needs a backend.`
+            : "Apply one invite code before your first match for the configured welcome demo credit. Codes and referral totals are not server-validated.";
+        };
         const refreshAdmin = () => {
           const render = (items, node, label) => {
             node.replaceChildren();
@@ -316,8 +418,14 @@
           };
           render(state.deposits, document.getElementById("adminDeposits"), "deposit submissions");
           render(state.withdrawals, document.getElementById("adminWithdrawals"), "withdrawal requests");
+          document.getElementById("adminReferralStats").textContent =
+            `Local referral count: ${state.referral.referralsCount} · Applied code: ${state.referral.appliedCode || "none"} · Pending referrer bonus: ${money(state.referral.referrerBonusPending)}`;
         };
         updateWallet();
+        renderReferral();
+        document.getElementById("welcomeBonusInput").value = String(state.bonusSettings.welcome);
+        document.getElementById("referrerBonusInput").value = String(state.bonusSettings.referrer);
+        save();
         document.querySelectorAll(".join-button").forEach((button) => {
           if (state.joined.includes(button.dataset.match)) {
             button.textContent = "JOINED";
@@ -353,6 +461,66 @@
         });
         document.getElementById("bundlePrev").addEventListener("click", () => document.getElementById("bundleRail").scrollBy({ left: -350, behavior: "smooth" }));
         document.getElementById("bundleNext").addEventListener("click", () => document.getElementById("bundleRail").scrollBy({ left: 350, behavior: "smooth" }));
+        const inviteUrl = () => {
+          const url = new URL(window.location.href);
+          url.searchParams.set("ref", state.referral.code);
+          return url.toString();
+        };
+        const copyText = async (value) => {
+          if (navigator.clipboard?.writeText) {
+            try {
+              await navigator.clipboard.writeText(value);
+              return true;
+            } catch {}
+          }
+          const field = document.createElement("textarea");
+          field.value = value;
+          field.style.position = "fixed";
+          field.style.opacity = "0";
+          document.body.append(field);
+          field.select();
+          const copied = document.execCommand("copy");
+          field.remove();
+          return copied;
+        };
+        document.getElementById("copyInvite").addEventListener("click", async () => {
+          const copied = await copyText(inviteUrl());
+          notify(copied ? "Invite link copied." : "Could not copy the invite link on this device.");
+        });
+        document.getElementById("shareInvite").addEventListener("click", async () => {
+          const url = inviteUrl();
+          if (navigator.share) {
+            try {
+              await navigator.share({ title: "Power Play", text: `Join me on Power Play with invite code ${state.referral.code}.`, url });
+              return;
+            } catch (error) {
+              if (error.name === "AbortError") return;
+            }
+          }
+          const copied = await copyText(url);
+          notify(copied ? "Invite link copied for sharing." : "Sharing is unavailable on this device.");
+        });
+        document.getElementById("referralInput").addEventListener("input", (event) => {
+          event.currentTarget.value = event.currentTarget.value.toUpperCase();
+        });
+        const inboundCode = new URLSearchParams(window.location.search).get("ref");
+        if (inboundCode && /^PP-[A-Z0-9]{4}$/i.test(inboundCode) && !state.referral.appliedCode && !state.referral.firstMatchCompleted) {
+          document.getElementById("referralInput").value = inboundCode.toUpperCase();
+        }
+        document.getElementById("referralForm").addEventListener("submit", (event) => {
+          event.preventDefault();
+          const input = document.getElementById("referralInput");
+          const code = input.value.trim().toUpperCase();
+          if (!/^PP-[A-Z0-9]{4}$/.test(code)) return notify("Enter a code in PP-XXXX format.");
+          if (code === state.referral.code) return notify("You cannot apply your own invite code.");
+          if (state.referral.appliedCode || state.referral.firstMatchCompleted) return notify("An invite code can only be applied once, before your first match.");
+          state.referral.appliedCode = code;
+          state.referral.welcomeCredited = state.bonusSettings.welcome;
+          state.referral.referrerBonusConfigured = state.bonusSettings.referrer;
+          state.balance += state.bonusSettings.welcome;
+          save(); updateWallet(); renderReferral(); refreshAdmin();
+          notify(`${money(state.bonusSettings.welcome)} local demo welcome bonus added.`);
+        });
         document.querySelectorAll(".join-button").forEach((button) => button.addEventListener("click", () => {
           const fee = Number(button.dataset.entry);
           if (state.joined.includes(button.dataset.match)) return notify("You already joined this match on this device.");
@@ -360,8 +528,12 @@
           if (!confirm(`Join ${button.dataset.match} for ${money(fee)}?`)) return;
           state.balance -= fee;
           state.joined.push(button.dataset.match);
-          save(); updateWallet(); button.textContent = "JOINED"; button.disabled = true;
-          notify("Match spot saved on this device.");
+          if (!state.referral.firstMatchCompleted) {
+            state.referral.firstMatchCompleted = true;
+            if (state.referral.appliedCode) state.referral.referrerBonusPending = state.referral.referrerBonusConfigured;
+          }
+          save(); updateWallet(); renderReferral(); refreshAdmin(); button.textContent = "JOINED"; button.disabled = true;
+          notify(state.referral.referrerBonusPending ? `Match saved. ${money(state.referral.referrerBonusPending)} referrer bonus is pending backend credit.` : "Match spot saved on this device.");
         }));
         document.getElementById("depositForm").addEventListener("submit", (event) => {
           event.preventDefault();
@@ -390,6 +562,17 @@
           event.preventDefault();
           if (document.getElementById("adminPin").value !== "1234") return notify("Incorrect admin PIN.");
           document.getElementById("adminContent").hidden = false; refreshAdmin(); notify("Admin demo panel unlocked.");
+        });
+        document.getElementById("bonusSettingsForm").addEventListener("submit", (event) => {
+          event.preventDefault();
+          const welcome = Number(document.getElementById("welcomeBonusInput").value);
+          const referrer = Number(document.getElementById("referrerBonusInput").value);
+          if (!Number.isInteger(welcome) || !Number.isInteger(referrer) || welcome < 0 || referrer < 0 || welcome > 10000 || referrer > 10000) {
+            return notify("Bonus amounts must be whole rupee values from 0 to 10,000.");
+          }
+          state.bonusSettings = { welcome, referrer };
+          save(); renderReferral(); refreshAdmin();
+          notify("Bonus settings saved on this device for future referrals.");
         });
         let audioContext;
         const soundButton = document.getElementById("soundButton");
