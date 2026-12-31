@@ -1,126 +1,421 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-logo="unavailable" data-qr="unavailable">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#101522">
+    <meta name="theme-color" content="#0D0D0F">
+    <meta name="description" content="Clash Arena tournaments, rewards, and character bundles.">
+    <link rel="icon" href="data:,">
     <title>Clash Arena</title>
     <style>
       :root {
         color-scheme: dark;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        background: #101522;
-        color: #f5f7fb;
+        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #0D0D0F;
+        color: #f7f5f2;
+        --bg: #0D0D0F;
+        --panel: #171719;
+        --panel-hi: #202023;
+        --orange: #FF6B00;
+        --gold: #FFB800;
+        --muted: #aaa6a0;
+        --line: rgb(255 107 0 / 35%);
       }
 
-      * {
-        box-sizing: border-box;
-      }
-
+      * { box-sizing: border-box; }
       body {
+        min-width: 320px;
         min-height: 100vh;
         margin: 0;
-        display: grid;
-        place-items: center;
-        padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
         background:
-          radial-gradient(ellipse at 50% 12%, rgb(91 57 196 / 30%), transparent 48%),
-          linear-gradient(160deg, #171d30, #101522 62%);
+          radial-gradient(ellipse at 82% 0%, rgb(255 107 0 / 12%), transparent 34rem),
+          linear-gradient(180deg, #121214, var(--bg) 42rem);
       }
-
-      main {
-        width: min(100%, 440px);
-        text-align: center;
+      button, input, select { font: inherit; }
+      button { color: inherit; cursor: pointer; }
+      .app { width: min(100% - 28px, 760px); margin: auto; padding: 18px 0 42px; }
+      header { display: flex; align-items: center; gap: 12px; }
+      .brand-mark {
+        width: 42px; height: 42px; object-fit: contain; border-radius: 12px;
+        border: 1px solid var(--line); background: #1b1714;
       }
-
-      .crest {
-        width: 92px;
-        height: 92px;
-        margin: 0 auto 28px;
-        display: grid;
-        place-items: center;
-        border: 1px solid rgb(255 255 255 / 18%);
-        border-radius: 28px;
-        background: linear-gradient(145deg, #7d58ed, #4528a7);
-        box-shadow: 0 18px 48px rgb(87 57 187 / 35%);
-        font-size: 46px;
+      .brand-fallback {
+        width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px;
+        border: 1px solid var(--line); background: linear-gradient(145deg, #34200f, #171719);
+        color: var(--gold); font-size: 22px;
       }
-
-      .eyebrow {
-        margin: 0 0 10px;
-        color: #b6a4ff;
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
+      .brand-name { font-weight: 950; letter-spacing: .04em; font-size: 17px; }
+      .brand-name span { color: var(--orange); }
+      .header-actions { display: flex; gap: 8px; margin-left: auto; }
+      .icon-button, .sound-button, .secondary-button {
+        border: 1px solid #393333; border-radius: 10px; background: #191719;
+        padding: 9px 11px; font-size: 12px; font-weight: 800;
       }
-
-      h1 {
-        margin: 0;
-        font-size: clamp(40px, 12vw, 58px);
-        letter-spacing: -0.06em;
-        line-height: 1;
+      .icon-button:hover, .secondary-button:hover { border-color: var(--orange); }
+      .hero {
+        position: relative; overflow: hidden; margin: 22px 0 18px; padding: 22px;
+        border: 1px solid #7e3a0c; border-radius: 18px;
+        background: linear-gradient(115deg, #24160d 0%, #171719 60%, #24170c 100%);
+        box-shadow: 0 0 24px rgb(255 107 0 / 12%), inset 0 0 22px rgb(255 107 0 / 5%);
       }
-
-      .intro {
-        margin: 18px auto 30px;
-        max-width: 310px;
-        color: #b5bdcf;
-        font-size: 16px;
-        line-height: 1.6;
+      .hero::after {
+        content: "⚡"; position: absolute; right: 16px; top: 10px; opacity: .14;
+        font-size: 94px; transform: rotate(12deg); pointer-events: none;
       }
-
-      .arena-card {
-        padding: 20px;
-        border: 1px solid rgb(255 255 255 / 10%);
-        border-radius: 20px;
-        background: rgb(255 255 255 / 5%);
-        text-align: left;
+      .eyebrow { margin: 0 0 8px; color: var(--gold); font-size: 10px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; }
+      h1 { margin: 0; font-size: clamp(25px, 6vw, 36px); letter-spacing: -.04em; }
+      .hero-copy { max-width: 440px; margin: 8px 0 18px; color: #c4bcb4; font-size: 13px; line-height: 1.55; }
+      .wallet-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .wallet-label { color: var(--muted); font-size: 11px; }
+      .wallet-amount { margin-top: 3px; color: var(--gold); font-size: 22px; font-weight: 950; }
+      .button-row { display: flex; flex-wrap: wrap; gap: 8px; }
+      .primary-button {
+        border: 1px solid #ff8a2d; border-radius: 10px; padding: 10px 14px;
+        color: #17110b; background: linear-gradient(110deg, var(--gold), var(--orange));
+        box-shadow: 0 0 15px rgb(255 107 0 / 20%); font-size: 12px; font-weight: 950;
       }
-
-      .arena-card strong {
-        display: block;
-        margin-bottom: 6px;
-        font-size: 15px;
+      .primary-button:hover { filter: brightness(1.08); }
+      .secondary-button { padding: 10px 12px; }
+      .tabs { display: flex; gap: 8px; margin: 0 0 18px; border-bottom: 1px solid #302a26; }
+      .tab {
+        border: 0; border-bottom: 2px solid transparent; padding: 12px 14px;
+        color: var(--muted); background: transparent; font-size: 12px; font-weight: 900;
       }
-
-      .arena-card p {
-        margin: 0;
-        color: #aeb7ca;
-        font-size: 13px;
-        line-height: 1.5;
+      .tab[aria-selected="true"] { border-color: var(--orange); color: var(--gold); }
+      .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 25px 0 12px; }
+      h2 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
+      .section-subtitle { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+      .section-tag { color: var(--gold); font-size: 10px; font-weight: 900; letter-spacing: .12em; }
+      .matches { display: grid; gap: 10px; }
+      .match-card, .rules-card {
+        border: 1px solid #39302a; border-radius: 14px; padding: 15px;
+        background: linear-gradient(135deg, #1a1919, #141416);
+        box-shadow: inset 0 0 18px rgb(255 184 0 / 2%);
       }
-
-      .status {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        margin-top: 18px;
-        color: #c9d1e1;
-        font-size: 13px;
+      .match-top { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+      .match-title { margin: 0 0 5px; font-size: 15px; font-weight: 900; }
+      .match-meta { color: var(--muted); font-size: 11px; }
+      .live-pill, .badge {
+        display: inline-flex; align-items: center; border-radius: 999px;
+        padding: 5px 8px; font-size: 9px; font-weight: 950; letter-spacing: .08em; text-transform: uppercase;
       }
-
-      .status::before {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #65e6a4;
-        box-shadow: 0 0 12px rgb(101 230 164 / 75%);
-        content: "";
+      .live-pill { border: 1px solid rgb(255 107 0 / 55%); color: var(--gold); background: rgb(255 107 0 / 10%); }
+      .match-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
+      .match-prize { color: #ddd5cc; font-size: 11px; }
+      .match-prize strong { color: var(--gold); }
+      .join-button { padding: 8px 12px; }
+      .bundle-rail {
+        display: grid; grid-auto-columns: minmax(155px, 1fr); grid-auto-flow: column;
+        gap: 11px; overflow-x: auto; padding: 2px 2px 12px; scroll-snap-type: x mandatory;
+        scrollbar-color: #78400f #171719;
       }
+      .bundle-card {
+        min-height: 218px; position: relative; overflow: hidden; scroll-snap-align: start;
+        display: flex; flex-direction: column; justify-content: end;
+        padding: 12px; border: 1px solid var(--line); border-radius: 15px;
+        background: linear-gradient(155deg, var(--tone), #191719 61%, #111113);
+        box-shadow: 0 0 17px color-mix(in srgb, var(--tone), transparent 78%);
+      }
+      .bundle-card::before {
+        content: attr(data-glyph); position: absolute; right: 12px; top: 22px; z-index: 0;
+        font-size: 64px; filter: drop-shadow(0 5px 14px rgb(0 0 0 / 60%));
+      }
+      .bundle-card::after {
+        content: ""; position: absolute; inset: 30% 0 0;
+        background: linear-gradient(transparent, rgb(13 13 15 / 95%));
+      }
+      .bundle-card > * { position: relative; z-index: 1; }
+      .badge.legendary { color: #1c1205; background: var(--gold); }
+      .badge.mythic { color: #fff; background: #a53dff; box-shadow: 0 0 12px rgb(165 61 255 / 55%); }
+      .badge.epic { color: #fff; background: #e2465b; }
+      .badge.rare { color: #141414; background: #63cbff; }
+      .bundle-name { margin: 9px 0 2px; font-size: 13px; font-weight: 950; }
+      .bundle-caption { color: #d3ccc5; font-size: 10px; }
+      .carousel-controls { display: flex; gap: 6px; }
+      .carousel-controls button { border: 1px solid #393333; border-radius: 8px; padding: 6px 9px; background: #191719; }
+      .rules-card { margin-bottom: 9px; color: #c8c0b9; font-size: 12px; line-height: 1.65; }
+      .rules-card strong { color: var(--gold); }
+      [hidden] { display: none !important; }
+      .sound-on { border-color: var(--gold); color: var(--gold); }
+      dialog {
+        width: min(92vw, 410px); max-height: 88vh; overflow: auto; padding: 0;
+        border: 1px solid #754015; border-radius: 17px; color: #f7f5f2; background: #171719;
+        box-shadow: 0 20px 70px #000b, 0 0 24px rgb(255 107 0 / 18%);
+      }
+      dialog::backdrop { background: rgb(0 0 0 / 78%); backdrop-filter: blur(3px); }
+      .dialog-body { padding: 19px; }
+      .dialog-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+      .dialog-header h2 { font-size: 17px; }
+      .close-button { border: 0; color: #c7bcb3; background: transparent; font-size: 22px; }
+      .field-label { display: block; margin: 14px 0 6px; color: #c9c1b9; font-size: 11px; font-weight: 800; }
+      .field {
+        width: 100%; border: 1px solid #49403a; border-radius: 9px; padding: 11px;
+        color: #fff; outline: none; background: #101012;
+      }
+      .field:focus { border-color: var(--orange); box-shadow: 0 0 0 2px rgb(255 107 0 / 15%); }
+      .notice { margin: 12px 0; padding: 10px; border-left: 3px solid var(--gold); color: #d8cfc6; background: #211d18; font-size: 11px; line-height: 1.55; }
+      .qr-wrap { display: grid; place-items: center; min-height: 190px; border: 1px solid #3d332b; border-radius: 12px; background: #fff; }
+      .qr-wrap img { width: 176px; height: 176px; image-rendering: pixelated; }
+      .payee { margin: 10px 0 0; text-align: center; color: #d6cec6; font-size: 11px; line-height: 1.6; }
+      .drawer-dialog { width: min(100vw, 460px); height: 100vh; max-height: 100vh; margin: 0 0 0 auto; border-radius: 18px 0 0 18px; }
+      .drawer-dialog .dialog-body { padding: max(20px, env(safe-area-inset-top)) 19px 24px; }
+      .admin-list { padding-left: 18px; color: #d1c9c2; font-size: 11px; line-height: 1.8; }
+      .toast {
+        position: fixed; z-index: 5; left: 50%; bottom: max(20px, env(safe-area-inset-bottom));
+        transform: translate(-50%, 15px); opacity: 0; pointer-events: none; transition: .2s ease;
+        max-width: calc(100vw - 30px); padding: 11px 15px; border: 1px solid #794215; border-radius: 10px;
+        background: #211a14; box-shadow: 0 8px 24px #0009; color: #f8e6d3; font-size: 12px;
+      }
+      .toast.show { transform: translate(-50%, 0); opacity: 1; }
+      footer { margin-top: 28px; color: #77716c; text-align: center; font-size: 10px; line-height: 1.6; }
+      @media (min-width: 620px) {
+        .app { padding-top: 24px; }
+        .matches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .bundle-rail { grid-auto-columns: 170px; }
+      }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
     </style>
   </head>
   <body>
-    <main>
-      <div class="crest" aria-hidden="true">⚔️</div>
-      <p class="eyebrow">Enter the arena</p>
-      <h1>Clash Arena</h1>
-      <p class="intro">Gather your courage. Your next great clash starts here.</p>
-      <section class="arena-card" aria-label="Arena status">
-        <strong>The gates are open</strong>
-        <p>Your arena is ready. More battles are coming soon.</p>
-        <div class="status">Arena online</div>
+    <main class="app">
+      <header>
+        <img id="brandLogo" class="brand-mark" alt="Clash Arena logo" hidden>
+        <span id="brandFallback" class="brand-fallback" aria-hidden="true">⚔</span>
+        <div class="brand-name">CLASH <span>ARENA</span></div>
+        <div class="header-actions">
+          <button id="soundButton" class="sound-button" type="button" aria-pressed="false">♪ SOUND OFF</button>
+          <button id="adminButton" class="icon-button" type="button" aria-label="Open admin panel">ADMIN</button>
+        </div>
+      </header>
+
+      <section class="hero" aria-label="Player wallet">
+        <p class="eyebrow">Survivor lobby · season 07</p>
+        <h1>Ready for the drop?</h1>
+        <p class="hero-copy">Join a clash, claim your spot, and explore this season's battle-ready bundle collection.</p>
+        <div class="wallet-row">
+          <div><div class="wallet-label">ARENA WALLET</div><div class="wallet-amount" id="walletAmount">₹0.00</div></div>
+          <div class="button-row">
+            <button class="primary-button" type="button" data-open="depositDialog">+ DEPOSIT</button>
+            <button class="secondary-button" type="button" data-open="withdrawDialog">WITHDRAW</button>
+          </div>
+        </div>
       </section>
+
+      <nav class="tabs" aria-label="Main navigation">
+        <button class="tab" id="lobbyTab" type="button" role="tab" aria-selected="true" aria-controls="lobbyPanel">LOBBY</button>
+        <button class="tab" id="rulesTab" type="button" role="tab" aria-selected="false" aria-controls="rulesPanel">RULES &amp; TERMS</button>
+      </nav>
+
+      <section id="lobbyPanel" role="tabpanel" aria-labelledby="lobbyTab">
+        <div class="section-heading">
+          <div><h2>Live matches</h2><p class="section-subtitle">Pick your mode and join the arena.</p></div>
+          <span class="section-tag">● OPEN SLOTS</span>
+        </div>
+        <div class="matches">
+          <article class="match-card">
+            <div class="match-top"><div><h3 class="match-title">Bermuda Blitz</h3><div class="match-meta">Solo · Starts in 12 min · 36 / 48</div></div><span class="live-pill">OPEN</span></div>
+            <div class="match-bottom"><span class="match-prize">Entry <strong>₹20</strong> · Prize ₹800</span><button class="primary-button join-button" data-match="Bermuda Blitz" data-entry="20">JOIN MATCH</button></div>
+          </article>
+          <article class="match-card">
+            <div class="match-top"><div><h3 class="match-title">Factory Firestorm</h3><div class="match-meta">Squad · Starts in 28 min · 8 / 12</div></div><span class="live-pill">OPEN</span></div>
+            <div class="match-bottom"><span class="match-prize">Entry <strong>₹50</strong> · Prize ₹2,000</span><button class="primary-button join-button" data-match="Factory Firestorm" data-entry="50">JOIN MATCH</button></div>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div><h2>Bundles Showcase</h2><p class="section-subtitle">Fresh looks for your next drop.</p></div>
+          <div class="carousel-controls"><button id="bundlePrev" type="button" aria-label="Previous bundles">‹</button><button id="bundleNext" type="button" aria-label="Next bundles">›</button></div>
+        </div>
+        <div class="bundle-rail" id="bundleRail" aria-label="Character bundles and skins">
+          <article class="bundle-card" style="--tone:#9b3c10" data-glyph="🔥"><span class="badge legendary">Legendary</span><h3 class="bundle-name">Inferno Vanguard</h3><span class="bundle-caption">Ashen armor · Ember trail</span></article>
+          <article class="bundle-card" style="--tone:#543078" data-glyph="🌙"><span class="badge mythic">Mythic</span><h3 class="bundle-name">Moonlit Ronin</h3><span class="bundle-caption">Shadow blade · Lunar mask</span></article>
+          <article class="bundle-card" style="--tone:#863544" data-glyph="🐉"><span class="badge epic">Epic</span><h3 class="bundle-name">Crimson Wyrm</h3><span class="bundle-caption">Scale jacket · Dragon flare</span></article>
+          <article class="bundle-card" style="--tone:#23645f" data-glyph="🌊"><span class="badge legendary">Legendary</span><h3 class="bundle-name">Tidal Phantom</h3><span class="bundle-caption">Deep-sea gear · Wave effect</span></article>
+          <article class="bundle-card" style="--tone:#78601d" data-glyph="☀️"><span class="badge epic">Epic</span><h3 class="bundle-name">Solar Outrider</h3><span class="bundle-caption">Sunforge suit · Gold visor</span></article>
+          <article class="bundle-card" style="--tone:#325076" data-glyph="❄️"><span class="badge mythic">Mythic</span><h3 class="bundle-name">Frostbyte Ace</h3><span class="bundle-caption">Cryo-tech kit · Ice sparks</span></article>
+          <article class="bundle-card" style="--tone:#59412e" data-glyph="🦅"><span class="badge rare">Rare</span><h3 class="bundle-name">Dustland Scout</h3><span class="bundle-caption">Ranger kit · Dune goggles</span></article>
+          <article class="bundle-card" style="--tone:#46503a" data-glyph="🌿"><span class="badge legendary">Legendary</span><h3 class="bundle-name">Verdant Stalker</h3><span class="bundle-caption">Jungle weave · Leaf camo</span></article>
+        </div>
+      </section>
+
+      <section id="rulesPanel" role="tabpanel" aria-labelledby="rulesTab" hidden>
+        <div class="section-heading"><div><h2>Rules &amp; Terms</h2><p class="section-subtitle">Play fair. Keep the arena safe for everyone.</p></div></div>
+        <article class="rules-card"><strong>Fair play:</strong> Cheats, teaming in solo modes, harassment, and match manipulation may result in removal from a match.</article>
+        <article class="rules-card"><strong>Joining:</strong> Check the mode, entry amount, and start time before joining. Entry is deducted only after you confirm a match spot.</article>
+        <article class="rules-card"><strong>Payments:</strong> Keep your payment reference. Deposits remain pending until verified by the payment provider; never share your UPI PIN or OTP.</article>
+        <article class="rules-card"><strong>Withdrawals:</strong> Review your UPI ID and amount before submitting a request. Requests are subject to account and payment checks.</article>
+        <article class="rules-card"><strong>Notice:</strong> This lobby is a front-end demonstration. Match, wallet, and request data is stored only on this device and is not connected to a tournament or payment backend.</article>
+      </section>
+      <footer>Clash Arena · Play responsibly · This app is not affiliated with any game publisher.</footer>
     </main>
+
+    <dialog id="depositDialog" aria-labelledby="depositTitle">
+      <div class="dialog-body">
+        <div class="dialog-header"><h2 id="depositTitle">Add funds</h2><button class="close-button" data-close aria-label="Close">×</button></div>
+        <div class="notice">Scan to pay with Super.Money. Only submit the 12-digit UTR after payment. Deposits stay pending until verified by an authorized payment service.</div>
+        <div class="qr-wrap"><img id="paymentQr" alt="Super.Money UPI payment QR" hidden><span id="qrFallback" style="color:#332b24;text-align:center;padding:16px;font-size:12px">Payment QR is included in the APK build.</span></div>
+        <p class="payee"><strong>Mr. AJAY KUMAR</strong><br>UPI ID: 7380689643@superyes</p>
+        <form id="depositForm">
+          <label class="field-label" for="depositAmount">Payment amount (₹)</label><input class="field" id="depositAmount" type="number" min="1" step="1" required>
+          <label class="field-label" for="utrInput">12-digit UTR</label><input class="field" id="utrInput" inputmode="numeric" pattern="[0-9]{12}" minlength="12" maxlength="12" placeholder="Enter your 12-digit UTR" required>
+          <div style="margin-top:14px"><button class="primary-button" type="submit">SUBMIT FOR VERIFICATION</button></div>
+        </form>
+        <p class="payee" id="depositStatus" aria-live="polite"></p>
+      </div>
+    </dialog>
+
+    <dialog id="withdrawDialog" class="drawer-dialog" aria-labelledby="withdrawTitle">
+      <div class="dialog-body">
+        <div class="dialog-header"><h2 id="withdrawTitle">Withdrawal request</h2><button class="close-button" data-close aria-label="Close">×</button></div>
+        <p class="section-subtitle">Requests are saved on this device and are not processed without a connected backend.</p>
+        <form id="withdrawForm">
+          <label class="field-label" for="withdrawAmount">Amount (₹)</label><input class="field" id="withdrawAmount" type="number" min="1" step="1" required>
+          <label class="field-label" for="withdrawUpi">Your UPI ID</label><input class="field" id="withdrawUpi" type="text" autocomplete="off" placeholder="name@bank" required>
+          <div style="margin-top:14px"><button class="primary-button" type="submit">SAVE REQUEST</button></div>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog id="adminDialog" aria-labelledby="adminTitle">
+      <div class="dialog-body">
+        <div class="dialog-header"><h2 id="adminTitle">Admin panel</h2><button class="close-button" data-close aria-label="Close">×</button></div>
+        <form id="adminForm"><label class="field-label" for="adminPin">Admin PIN</label><input class="field" id="adminPin" type="password" inputmode="numeric" maxlength="4" required><div style="margin-top:14px"><button class="primary-button" type="submit">UNLOCK</button></div></form>
+        <div id="adminContent" hidden>
+          <div class="notice">Demo admin view. Client-side PIN checks are not secure and cannot authorize real wallet or match changes.</div>
+          <p class="section-subtitle">Local pending deposit submissions:</p><ul id="adminDeposits" class="admin-list"></ul>
+          <p class="section-subtitle">Local withdrawal requests:</p><ul id="adminWithdrawals" class="admin-list"></ul>
+        </div>
+      </div>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script>
+      (() => {
+        const storageKey = "clash-arena-demo-v1";
+        const state = JSON.parse(localStorage.getItem(storageKey) || '{"balance":0,"deposits":[],"withdrawals":[],"joined":[]}');
+        const wallet = document.getElementById("walletAmount");
+        const toast = document.getElementById("toast");
+        const money = (value) => `₹${Number(value).toFixed(2)}`;
+        const save = () => localStorage.setItem(storageKey, JSON.stringify(state));
+        let toastTimer;
+        const notify = (message) => {
+          toast.textContent = message;
+          toast.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+        };
+        const updateWallet = () => { wallet.textContent = money(state.balance); };
+        const refreshAdmin = () => {
+          const render = (items, node, label) => {
+            node.replaceChildren();
+            if (!items.length) { node.textContent = "No local " + label + "."; return; }
+            items.forEach((item) => {
+              const li = document.createElement("li");
+              li.textContent = `${item.amount ? money(item.amount) + " · " : ""}${item.reference || item.upi} · ${item.status}`;
+              node.append(li);
+            });
+          };
+          render(state.deposits, document.getElementById("adminDeposits"), "deposit submissions");
+          render(state.withdrawals, document.getElementById("adminWithdrawals"), "withdrawal requests");
+        };
+        updateWallet();
+        document.querySelectorAll(".join-button").forEach((button) => {
+          if (state.joined.includes(button.dataset.match)) {
+            button.textContent = "JOINED";
+            button.disabled = true;
+          }
+        });
+        const logo = document.getElementById("brandLogo");
+        logo.addEventListener("load", () => { logo.hidden = false; document.getElementById("brandFallback").hidden = true; });
+        logo.addEventListener("error", () => { logo.hidden = true; });
+        if (document.documentElement.dataset.logo === "available") logo.src = "logo.png";
+        if (document.documentElement.dataset.qr === "available") {
+          const qr = document.getElementById("paymentQr");
+          qr.src = "payment-qr.png";
+          qr.hidden = false;
+          document.getElementById("qrFallback").hidden = true;
+        }
+        document.querySelectorAll("[data-open]").forEach((button) => button.addEventListener("click", () => document.getElementById(button.dataset.open).showModal()));
+        document.querySelectorAll("[data-close]").forEach((button) => button.addEventListener("click", () => button.closest("dialog").close()));
+        document.querySelectorAll("dialog").forEach((dialog) => dialog.addEventListener("click", (event) => {
+          if (event.target === dialog) dialog.close();
+        }));
+        document.getElementById("lobbyTab").addEventListener("click", (event) => {
+          event.currentTarget.setAttribute("aria-selected", "true");
+          document.getElementById("rulesTab").setAttribute("aria-selected", "false");
+          document.getElementById("lobbyPanel").hidden = false;
+          document.getElementById("rulesPanel").hidden = true;
+        });
+        document.getElementById("rulesTab").addEventListener("click", (event) => {
+          event.currentTarget.setAttribute("aria-selected", "true");
+          document.getElementById("lobbyTab").setAttribute("aria-selected", "false");
+          document.getElementById("rulesPanel").hidden = false;
+          document.getElementById("lobbyPanel").hidden = true;
+        });
+        document.getElementById("bundlePrev").addEventListener("click", () => document.getElementById("bundleRail").scrollBy({ left: -350, behavior: "smooth" }));
+        document.getElementById("bundleNext").addEventListener("click", () => document.getElementById("bundleRail").scrollBy({ left: 350, behavior: "smooth" }));
+        document.querySelectorAll(".join-button").forEach((button) => button.addEventListener("click", () => {
+          const fee = Number(button.dataset.entry);
+          if (state.joined.includes(button.dataset.match)) return notify("You already joined this match on this device.");
+          if (state.balance < fee) return notify("Insufficient wallet balance. Add funds first.");
+          if (!confirm(`Join ${button.dataset.match} for ${money(fee)}?`)) return;
+          state.balance -= fee;
+          state.joined.push(button.dataset.match);
+          save(); updateWallet(); button.textContent = "JOINED"; button.disabled = true;
+          notify("Match spot saved on this device.");
+        }));
+        document.getElementById("depositForm").addEventListener("submit", (event) => {
+          event.preventDefault();
+          const amount = Number(document.getElementById("depositAmount").value);
+          const reference = document.getElementById("utrInput").value.trim();
+          if (!Number.isInteger(amount) || amount < 1 || !/^[0-9]{12}$/.test(reference)) return notify("Enter a valid amount and 12-digit UTR.");
+          if (state.deposits.some((item) => item.reference === reference)) return notify("That UTR was already submitted on this device.");
+          state.deposits.push({ amount, reference, status: "pending verification" });
+          save(); refreshAdmin();
+          document.getElementById("depositStatus").textContent = "Submitted locally as pending. No wallet credit was made.";
+          event.currentTarget.reset();
+          notify("Deposit submitted for verification.");
+        });
+        document.getElementById("withdrawForm").addEventListener("submit", (event) => {
+          event.preventDefault();
+          const amount = Number(document.getElementById("withdrawAmount").value);
+          const upi = document.getElementById("withdrawUpi").value.trim();
+          if (!Number.isInteger(amount) || amount < 1 || amount > state.balance) return notify("Enter an amount within your available balance.");
+          if (!/^[\w.-]+@[\w.-]+$/.test(upi)) return notify("Enter a valid UPI ID.");
+          state.withdrawals.push({ amount, upi, status: "pending (local demo)" });
+          state.balance -= amount; save(); updateWallet(); refreshAdmin(); event.currentTarget.reset();
+          document.getElementById("withdrawDialog").close(); notify("Local withdrawal request saved.");
+        });
+        document.getElementById("adminButton").addEventListener("click", () => document.getElementById("adminDialog").showModal());
+        document.getElementById("adminForm").addEventListener("submit", (event) => {
+          event.preventDefault();
+          if (document.getElementById("adminPin").value !== "1234") return notify("Incorrect admin PIN.");
+          document.getElementById("adminContent").hidden = false; refreshAdmin(); notify("Admin demo panel unlocked.");
+        });
+        let audioContext;
+        const soundButton = document.getElementById("soundButton");
+        const playTone = async () => {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) return notify("Web Audio is not supported on this device.");
+          audioContext ||= new AudioContext();
+          if (audioContext.state === "suspended") await audioContext.resume();
+          const oscillator = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          oscillator.type = "triangle"; oscillator.frequency.value = 660;
+          gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.12, audioContext.currentTime + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.18);
+          oscillator.connect(gain); gain.connect(audioContext.destination);
+          oscillator.start(); oscillator.stop(audioContext.currentTime + 0.19);
+        };
+        soundButton.addEventListener("click", async () => {
+          const enabled = soundButton.getAttribute("aria-pressed") !== "true";
+          soundButton.setAttribute("aria-pressed", String(enabled));
+          soundButton.classList.toggle("sound-on", enabled);
+          soundButton.textContent = enabled ? "♪ SOUND ON · TEST" : "♪ SOUND OFF";
+          if (enabled) await playTone();
+        });
+        soundButton.addEventListener("dblclick", playTone);
+      })();
+    </script>
   </body>
 </html>

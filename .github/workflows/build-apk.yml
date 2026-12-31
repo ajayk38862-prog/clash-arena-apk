@@ -26,15 +26,38 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
 
+      - name: Install asset tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick qrencode
+
       - name: Init Capacitor Android
         run: |
           mkdir -p cap-app/www
-          cp www/index.html cap-app/www/index.html
+          cp -R www/. cap-app/www/
+          qrencode -o cap-app/www/payment-qr.png -s 7 -m 2 'upi://pay?pa=7380689643@superyes&pn=Mr.%20AJAY%20KUMAR&cu=INR'
+          sed -i 's/data-qr="unavailable"/data-qr="available"/' cap-app/www/index.html
           cd cap-app
           npm init -y
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap init "Clash Arena" "com.clasharena.app" --web-dir www
           npx cap add android
+          if [ -f ../www/logo.png ]; then
+            sed -i 's/data-logo="unavailable"/data-logo="available"/' www/index.html
+            for entry in "mdpi:48" "hdpi:72" "xhdpi:96" "xxhdpi:144" "xxxhdpi:192"; do
+              density="${entry%%:*}"
+              size="${entry##*:}"
+              folder="android/app/src/main/res/mipmap-${density}"
+              mkdir -p "$folder"
+              convert ../www/logo.png -resize "${size}x${size}^" -gravity center -extent "${size}x${size}" "$folder/ic_launcher.png"
+              convert ../www/logo.png -resize "${size}x${size}^" -gravity center -extent "${size}x${size}" \
+                \( +clone -alpha extract -fill black -colorize 100 -fill white \
+                -draw "circle $((size / 2)),$((size / 2)) $((size / 2)),$((size / 10))" \) \
+                -compose CopyOpacity -composite "$folder/ic_launcher_round.png"
+            done
+          else
+            echo "::warning::www/logo.png is missing; retaining the generated default Android launcher icons."
+          fi
           npx cap copy android
 
       - name: Build Debug APK
