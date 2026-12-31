@@ -1,4 +1,4 @@
-name: Build Clash Arena APK
+name: Power Play APK build
 
 on:
   workflow_dispatch:
@@ -40,8 +40,22 @@ jobs:
           cd cap-app
           npm init -y
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
-          npx cap init "Clash Arena" "com.clasharena.app" --web-dir www
+          npx cap init "Power Play" "com.clasharena.app" --web-dir www
           npx cap add android
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+
+          strings = Path("android/app/src/main/res/values/strings.xml")
+          tree = ET.parse(strings)
+          root = tree.getroot()
+          for name in ("app_name", "title_activity_main"):
+              entry = root.find(f"./string[@name='{name}']")
+              if entry is None:
+                  raise SystemExit(f"Missing Android string resource: {name}")
+              entry.text = "Power Play"
+          tree.write(strings, encoding="utf-8", xml_declaration=True)
+          PY
           if [ -f ../www/logo.png ]; then
             sed -i 's/data-logo="unavailable"/data-logo="available"/' www/index.html
             for entry in "mdpi:48" "hdpi:72" "xhdpi:96" "xxhdpi:144" "xxxhdpi:192"; do
@@ -54,6 +68,16 @@ jobs:
                 \( +clone -alpha extract -fill black -colorize 100 -fill white \
                 -draw "circle $((size / 2)),$((size / 2)) $((size / 2)),$((size / 10))" \) \
                 -compose CopyOpacity -composite "$folder/ic_launcher_round.png"
+            done
+            mkdir -p android/app/src/main/res/drawable android/app/src/main/res/mipmap-anydpi-v26
+            cp ../www/logo.png android/app/src/main/res/drawable/ic_launcher_foreground.png
+            for icon in ic_launcher ic_launcher_round; do
+              cat > "android/app/src/main/res/mipmap-anydpi-v26/${icon}.xml" <<'EOF'
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@android:color/black" />
+              <foreground android:drawable="@drawable/ic_launcher_foreground" />
+          </adaptive-icon>
+          EOF
             done
           else
             echo "::warning::www/logo.png is missing; retaining the generated default Android launcher icons."
