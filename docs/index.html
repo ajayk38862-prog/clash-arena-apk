@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0D0D0F">
+  <meta name="description" content="Power Play — enter the arena, browse bundles, and invite your squad.">
+  <link rel="icon" href="data:,">
+  <title>Power Play — Enter the Arena</title>
+  <style>
+    :root{color-scheme:dark;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0D0D0F;color:#f7f5f2;--orange:#FF6B00;--gold:#FFB800;--muted:#b3ada6}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 82% 0%,#ff6b0022,transparent 36rem),#0D0D0F}a{color:inherit}.wrap{width:min(100% - 32px,1040px);margin:auto}header{display:flex;align-items:center;gap:12px;padding:18px 0}.logo{width:48px;height:48px;object-fit:contain;border:1px solid #6b411f;border-radius:13px;background:#171719}.brand{font-weight:950;letter-spacing:.06em}.brand em{color:var(--orange);font-style:normal}.nav{display:flex;gap:16px;margin-left:auto;align-items:center}.nav a{text-decoration:none;color:#d2cbc3;font-size:13px}.nav a:hover{color:var(--gold)}.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:1px solid #70451f;border-radius:11px;padding:11px 16px;text-decoration:none;font-size:13px;font-weight:900;background:#191719}.btn.primary{border-color:#ff8a2d;color:#18110a;background:linear-gradient(110deg,var(--gold),var(--orange));box-shadow:0 0 20px #ff6b0030}.hero{margin:26px 0 34px;padding:clamp(23px,6vw,54px);border:1px solid #784016;border-radius:22px;background:linear-gradient(125deg,#2b190d,#171719 66%);box-shadow:0 0 30px #ff6b0018}.eyebrow{color:var(--gold);font-size:11px;font-weight:950;letter-spacing:.2em;text-transform:uppercase}.hero h1{max-width:720px;margin:9px 0;font-size:clamp(36px,8vw,68px);line-height:1.04;letter-spacing:-.05em}.hero p{max-width:660px;color:#c8bfb6}.invite{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:17px 0;padding:12px;border:1px solid #49321e;border-radius:13px;background:#100f10}.invite code{color:var(--gold);font-size:18px;font-weight:950;letter-spacing:.12em}.section{padding:14px 0 24px}.section h2{margin:0 0 7px;font-size:26px;letter-spacing:-.03em}.lead{margin-top:0;color:var(--muted)}.features,.bundles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.feature,.bundle,.terms{border:1px solid #463222;border-radius:15px;padding:16px;background:linear-gradient(145deg,#1d1b1a,#141416);box-shadow:inset 0 0 18px #ffb80005}.feature h3{margin:0 0 6px;color:var(--gold);font-size:16px}.feature p,.terms p{margin:0;color:#c5beb7;font-size:13px}.bundle{min-height:175px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(155deg,var(--tone),#191719 65%,#111113)}.bundle:before{content:attr(data-glyph);position:absolute;right:13px;top:12px;font-size:62px}.badge{width:max-content;position:relative;border-radius:99px;padding:4px 8px;color:#160f09;background:var(--gold);font-size:9px;font-weight:950;text-transform:uppercase}.badge.mythic{color:#fff;background:#a53dff}.badge.epic{color:#fff;background:#d83c56}.bundle h3,.bundle small{position:relative;margin:7px 0 0}.bundle small{color:#d7cec4;font-size:11px}.notice{padding:14px;border-left:3px solid var(--gold);background:#201a14;color:#e4d8ca;font-size:13px}.download{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:20px 0;padding:20px;border:1px solid #754015;border-radius:16px;background:#20160f}.download p{margin:4px 0;color:var(--muted);font-size:12px}footer{margin-top:30px;padding:20px 0;color:#89827b;text-align:center;font-size:11px;border-top:1px solid #30271f}@media(max-width:650px){.nav{width:100%;order:3;overflow:auto}.nav a{white-space:nowrap}header{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="../www/logo.png" alt="Power Play logo">
+    <div class="brand">POWER <em>PLAY</em></div>
+    <nav class="nav" aria-label="Main navigation"><a href="#features">Features</a><a href="#bundles">Bundles</a><a href="#terms">Rules &amp; Terms</a><a href="#download" class="btn primary">Download APK</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">YOUR NEXT DROP STARTS HERE</p>
+      <h1>Enter the arena.<br>Play for the clutch.</h1>
+      <p>Meet your squad in a fiery, Free Fire MAX-inspired lobby. Browse battle-ready character bundles, explore match rooms, and keep your player profile close.</p>
+      <div class="invite" id="inviteBox" hidden><span>Invite code detected:</span><code id="inviteCode"></code><button class="btn" id="copyInvite" type="button">COPY CODE</button><span id="copyStatus" aria-live="polite"></span></div>
+      <a class="btn primary" href="#download">GET POWER PLAY APK ↓</a>
+    </section>
+    <section class="section" id="features">
+      <h2>Built for your next match</h2><p class="lead">A charcoal arena, bright rewards, and quick access to your game-day essentials.</p>
+      <div class="features">
+        <article class="feature"><h3>Match lobby</h3><p>Browse open match rooms, review entry fees, and view room details after joining.</p></article>
+        <article class="feature"><h3>Player profile</h3><p>Keep your IGN, Free Fire UID, match record, and local wallet activity together.</p></article>
+        <article class="feature"><h3>Squad invites</h3><p>Share your PP-XXXX invite code and see referral reward status in the app.</p></article>
+        <article class="feature"><h3>Wallet controls</h3><p>Submit deposit references for review and track withdrawal requests in one place.</p></article>
+      </div>
+    </section>
+    <section class="section" id="bundles">
+      <h2>Bundles Showcase</h2><p class="lead">Step into the drop with a look to match your playstyle.</p>
+      <div class="bundles">
+        <article class="bundle" style="--tone:#9b3c10" data-glyph="🔥"><span class="badge">Legendary</span><h3>Inferno Vanguard</h3><small>Ashen armor · Ember trail</small></article>
+        <article class="bundle" style="--tone:#543078" data-glyph="🌙"><span class="badge mythic">Mythic</span><h3>Moonlit Ronin</h3><small>Shadow blade · Lunar mask</small></article>
+        <article class="bundle" style="--tone:#863544" data-glyph="🐉"><span class="badge epic">Epic</span><h3>Crimson Wyrm</h3><small>Scale jacket · Dragon flare</small></article>
+        <article class="bundle" style="--tone:#23645f" data-glyph="🌊"><span class="badge">Legendary</span><h3>Tidal Phantom</h3><small>Deep-sea gear · Wave effect</small></article>
+      </div>
+    </section>
+    <section class="section" id="terms">
+      <h2>Rules &amp; Terms</h2>
+      <div class="terms">
+        <p><strong>Fair play:</strong> Cheats, teaming in solo modes, harassment, and match manipulation are prohibited.</p>
+        <p><strong>Payments:</strong> A UTR is a reference, not proof of payment. Deposits require independent verification. Never share your UPI PIN or OTP.</p>
+        <p><strong>Referrals:</strong> One invite per account; demo referral balances need server-side validation before they can represent real rewards.</p>
+        <p><strong>Demo limits:</strong> The app build is a client-side demonstration without production authentication, tournament, or payment processing. It is not affiliated with any game publisher.</p>
+      </div>
+    </section>
+    <section class="download" id="download">
+      <div><h2 style="margin:0">Power Play is ready.</h2><p>Download the latest Android debug build from GitHub Actions.</p></div>
+      <a class="btn primary" href="https://github.com/ajayk38862-prog/clash-arena-apk/actions/workflows/build-apk.yml" target="_blank" rel="noopener">DOWNLOAD APK</a>
+    </section>
+  </main>
+  <footer>POWER PLAY · Play responsibly · Free Fire MAX-inspired fan interface; no affiliation with Garena.</footer>
+</div>
+<script>
+(() => {
+  const code = new URLSearchParams(location.search).get("ref");
+  if (!code || !/^PP-[A-Z0-9]{4}$/i.test(code)) return;
+  const normalized = code.toUpperCase();
+  document.getElementById("inviteCode").textContent = normalized;
+  document.getElementById("inviteBox").hidden = false;
+  document.getElementById("copyInvite").addEventListener("click", async () => {
+    let copied = false;
+    try { await navigator.clipboard.writeText(normalized); copied = true; }
+    catch {
+      const field = document.createElement("textarea");
+      field.value = normalized; field.style.position = "fixed"; field.style.opacity = "0";
+      document.body.append(field); field.select(); copied = document.execCommand("copy"); field.remove();
+    }
+    document.getElementById("copyStatus").textContent = copied ? "Copied!" : "Copy unavailable";
+  });
+})();
+</script>
+</body>
+</html>

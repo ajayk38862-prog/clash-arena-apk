@@ -1,604 +1,132 @@
 <!doctype html>
 <html lang="en" data-logo="unavailable" data-qr="unavailable">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#0D0D0F">
-    <meta name="description" content="Power Play tournaments, rewards, and character bundles.">
-    <link rel="icon" href="data:,">
-    <title>Power Play</title>
-    <style>
-      :root {
-        color-scheme: dark;
-        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        background: #0D0D0F;
-        color: #f7f5f2;
-        --bg: #0D0D0F;
-        --panel: #171719;
-        --panel-hi: #202023;
-        --orange: #FF6B00;
-        --gold: #FFB800;
-        --muted: #aaa6a0;
-        --line: rgb(255 107 0 / 35%);
-      }
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0D0D0F"><meta name="description" content="Power Play mobile battle arena"><link rel="icon" href="data:,">
+<title>Power Play</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui,-apple-system,"Segoe UI",sans-serif;background:#0D0D0F;color:#f7f5f2;--bg:#0D0D0F;--panel:#171719;--orange:#FF6B00;--gold:#FFB800;--muted:#aaa6a0;--line:#69401f}
+*{box-sizing:border-box}body{margin:0;min-width:320px;min-height:100vh;background:radial-gradient(ellipse at 82% 0%,#ff6b001f,transparent 34rem),linear-gradient(#121214,#0D0D0F 42rem)}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.5;cursor:not-allowed}[hidden]{display:none!important}.wrap{width:min(100% - 28px,900px);margin:auto;padding:16px 0 42px}
+header,.row,.actions,.brand,.close-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row,.close-row{justify-content:space-between}.brand{gap:10px}.brand img,.brand-mark{width:44px;height:44px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#1b1714}.brand-name{font-weight:950;letter-spacing:.04em}.brand-name span,.eyebrow,.tag{color:var(--gold)}.header-actions{display:flex;gap:7px;margin-left:auto}
+.button,.primary,.secondary,.tab{border:1px solid #42372f;border-radius:10px;padding:9px 12px;background:#191719;font-size:12px;font-weight:850}.button:hover,.secondary:hover,.tab:hover{border-color:var(--orange)}.primary{border-color:#ff8a2d;color:#17110b;background:linear-gradient(110deg,var(--gold),var(--orange));box-shadow:0 0 15px #ff6b0033}.small{padding:7px 9px;font-size:10px}
+.hero,.panel,.card,.match{border:1px solid #53351f;border-radius:16px;background:linear-gradient(130deg,#24170f,#171719 68%);box-shadow:0 0 19px #ff6b0012,inset 0 0 18px #ffb80005}.hero{padding:20px;margin:18px 0}.eyebrow,.tag{font-size:10px;font-weight:900;letter-spacing:.17em;text-transform:uppercase}.hero h1{margin:7px 0;font-size:clamp(25px,6vw,36px)}.muted,.subtitle,.tiny{color:var(--muted);font-size:12px;line-height:1.55}.wallet-value{color:var(--gold);font-size:23px;font-weight:950}.wallet-label{color:var(--muted);font-size:10px}.actions{gap:8px}.app-nav{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid #302a26;margin:10px 0 18px}.tab{border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--muted);white-space:nowrap;background:transparent}.tab[aria-current=page]{border-color:var(--orange);color:var(--gold)}.page-title{margin:4px 0;font-size:23px}.subtitle{margin:0 0 14px}.grid{display:grid;gap:10px}.match,.panel,.card{padding:15px}.match{background:linear-gradient(135deg,#1a1919,#141416)}.match h3,.list-item h3{margin:0 0 5px;font-size:14px}.match-meta,.match p,.list-item p{color:var(--muted);font-size:11px;line-height:1.5}.match-bottom{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:12px}.price{color:var(--gold);font-weight:900}.section-title{font-size:18px;margin:20px 0 5px}.bundle-rail{display:grid;grid-auto-columns:minmax(155px,1fr);grid-auto-flow:column;gap:10px;overflow:auto;padding:3px 2px 12px;scroll-snap-type:x mandatory}.bundle{min-height:205px;position:relative;overflow:hidden;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:end;padding:12px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(155deg,var(--tone),#191719 61%,#111113)}.bundle:before{content:attr(data-glyph);position:absolute;right:14px;top:24px;font-size:61px}.bundle:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#0d0d0ff2)}.bundle>*{z-index:1}.bundle h3{margin:8px 0 2px;font-size:13px}.bundle small{color:#ddd3ca}.badge{width:max-content;border-radius:99px;padding:5px 8px;font-size:9px;font-weight:950;text-transform:uppercase;color:#160f09;background:var(--gold)}.badge.Mythic{color:white;background:#a53dff}.badge.Epic{color:white;background:#d83c56}.field-label{display:block;margin:12px 0 5px;color:#ccc4bc;font-size:11px;font-weight:800}.field{width:100%;border:1px solid #49403a;border-radius:9px;padding:11px;color:#fff;outline:none;background:#101012}.field:focus{border-color:var(--orange);box-shadow:0 0 0 2px #ff6b0026}.form-grid{display:grid;gap:10px}.notice{margin:11px 0;padding:10px;border-left:3px solid var(--gold);color:#d8cfc6;background:#211d18;font-size:11px;line-height:1.55}.list{display:grid;gap:8px}.list-item{border:1px solid #332a24;border-radius:10px;padding:11px;background:#141315}.list-item p{margin:3px 0}.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:11px;border:1px solid #342a22;border-radius:10px;background:#141315}.stat span{display:block;color:var(--muted);font-size:10px}.stat strong{display:block;margin-top:4px;color:#f5e5ce;font-size:14px}.avatar{width:65px;height:65px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--gold);background:#24170f;font-size:28px}
+ .qr-wrap{min-width:190px;min-height:190px;display:grid;place-items:center;padding:5px;border-radius:12px;background:#fff}.qr-wrap .tiny{max-width:175px;color:#332b24;text-align:center}
+.overlay{position:fixed;inset:0;z-index:10;overflow:auto;display:grid;place-items:center;padding:18px;background:#000d;backdrop-filter:blur(4px)}.auth-box{width:min(100%,460px);padding:22px;border:1px solid #754015;border-radius:18px;background:#171719;box-shadow:0 0 30px #ff6b0029}.auth-logo{display:flex;align-items:center;gap:12px;margin-bottom:15px}.auth-logo img{width:58px;height:58px;object-fit:contain;border:1px solid var(--line);border-radius:14px}.auth-toggle{display:flex;gap:8px;margin:15px 0}.auth-toggle button{flex:1}.error{min-height:18px;color:#ff8c70;font-size:11px}.drawer{width:min(100%,520px);max-height:92vh;overflow:auto;margin-left:auto;border-radius:18px 0 0 18px}.toast{position:fixed;z-index:30;left:50%;bottom:20px;transform:translate(-50%,15px);opacity:0;pointer-events:none;transition:.18s;max-width:calc(100vw - 28px);padding:11px 15px;border:1px solid #794215;border-radius:10px;background:#211a14;box-shadow:0 8px 24px #0009;color:#f8e6d3;font-size:12px}.toast.show{transform:translate(-50%,0);opacity:1}footer{margin-top:24px;color:#77716c;text-align:center;font-size:10px;line-height:1.6}@media(min-width:650px){.grid.two,.form-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.bundle-rail{grid-auto-columns:175px}}
+</style>
+</head>
+<body>
+<div id="authScreen" class="overlay"><section class="auth-box">
+<div class="auth-logo"><img id="loginLogo" src="logo.png" alt="Power Play logo"><div><p class="eyebrow">ENTER THE ARENA</p><h1>Power Play</h1></div></div>
+  <p class="muted">Local demo login. Do not use a real password.</p><div class="auth-toggle"><button class="tab" id="loginMode" type="button" aria-current="page">LOGIN</button><button class="tab" id="registerMode" type="button">REGISTER</button></div>
+  <form id="authForm"><div id="registerFields" hidden>
+    <label class="field-label">In-game name<input id="registerIgn" class="field" maxlength="24"></label>
+    <label class="field-label">Free Fire UID<input id="registerUid" class="field" inputmode="numeric" pattern="[0-9]{5,20}" maxlength="20"></label>
+    <label class="field-label">Referral code (optional)<input id="registerReferral" class="field" placeholder="PP-XXXX" pattern="PP-[A-Za-z0-9]{4}" maxlength="7"></label></div>
+    <label class="field-label">Mobile or email<input id="authContact" class="field" autocomplete="username" required></label>
+    <label class="field-label">Password<input id="authPassword" class="field" type="password" minlength="8" required></label>
+    <p id="authError" class="error" role="alert"></p><button id="authSubmit" class="primary" type="submit" style="width:100%">LOGIN</button>
+  </form><p class="tiny">Offline demo: accounts, matches, and wallet data stay in this browser.</p>
+</section></div>
 
-      * { box-sizing: border-box; }
-      body {
-        min-width: 320px;
-        min-height: 100vh;
-        margin: 0;
-        background:
-          radial-gradient(ellipse at 82% 0%, rgb(255 107 0 / 12%), transparent 34rem),
-          linear-gradient(180deg, #121214, var(--bg) 42rem);
-      }
-      button, input, select { font: inherit; }
-      button { color: inherit; cursor: pointer; }
-      .app { width: min(100% - 28px, 760px); margin: auto; padding: 18px 0 42px; }
-      header { display: flex; align-items: center; gap: 12px; }
-      .brand-mark {
-        width: 42px; height: 42px; object-fit: contain; border-radius: 12px;
-        border: 1px solid var(--line); background: #1b1714;
-      }
-      .brand-fallback {
-        width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px;
-        border: 1px solid var(--line); background: linear-gradient(145deg, #34200f, #171719);
-        color: var(--gold); font-size: 22px;
-      }
-      .brand-name { font-weight: 950; letter-spacing: .04em; font-size: 17px; }
-      .brand-name span { color: var(--orange); }
-      .header-actions { display: flex; gap: 8px; margin-left: auto; }
-      .icon-button, .sound-button, .secondary-button {
-        border: 1px solid #393333; border-radius: 10px; background: #191719;
-        padding: 9px 11px; font-size: 12px; font-weight: 800;
-      }
-      .icon-button:hover, .secondary-button:hover { border-color: var(--orange); }
-      .hero {
-        position: relative; overflow: hidden; margin: 22px 0 18px; padding: 22px;
-        border: 1px solid #7e3a0c; border-radius: 18px;
-        background: linear-gradient(115deg, #24160d 0%, #171719 60%, #24170c 100%);
-        box-shadow: 0 0 24px rgb(255 107 0 / 12%), inset 0 0 22px rgb(255 107 0 / 5%);
-      }
-      .hero::after {
-        content: "⚡"; position: absolute; right: 16px; top: 10px; opacity: .14;
-        font-size: 94px; transform: rotate(12deg); pointer-events: none;
-      }
-      .eyebrow { margin: 0 0 8px; color: var(--gold); font-size: 10px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; }
-      h1 { margin: 0; font-size: clamp(25px, 6vw, 36px); letter-spacing: -.04em; }
-      .hero-copy { max-width: 440px; margin: 8px 0 18px; color: #c4bcb4; font-size: 13px; line-height: 1.55; }
-      .wallet-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-      .wallet-label { color: var(--muted); font-size: 11px; }
-      .wallet-amount { margin-top: 3px; color: var(--gold); font-size: 22px; font-weight: 950; }
-      .button-row { display: flex; flex-wrap: wrap; gap: 8px; }
-      .primary-button {
-        border: 1px solid #ff8a2d; border-radius: 10px; padding: 10px 14px;
-        color: #17110b; background: linear-gradient(110deg, var(--gold), var(--orange));
-        box-shadow: 0 0 15px rgb(255 107 0 / 20%); font-size: 12px; font-weight: 950;
-      }
-      .primary-button:hover { filter: brightness(1.08); }
-      .secondary-button { padding: 10px 12px; }
-      .tabs { display: flex; gap: 8px; margin: 0 0 18px; border-bottom: 1px solid #302a26; }
-      .tab {
-        border: 0; border-bottom: 2px solid transparent; padding: 12px 14px;
-        color: var(--muted); background: transparent; font-size: 12px; font-weight: 900;
-      }
-      .tab[aria-selected="true"] { border-color: var(--orange); color: var(--gold); }
-      .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 25px 0 12px; }
-      h2 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
-      .section-subtitle { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
-      .section-tag { color: var(--gold); font-size: 10px; font-weight: 900; letter-spacing: .12em; }
-      .matches { display: grid; gap: 10px; }
-      .match-card, .rules-card {
-        border: 1px solid #39302a; border-radius: 14px; padding: 15px;
-        background: linear-gradient(135deg, #1a1919, #141416);
-        box-shadow: inset 0 0 18px rgb(255 184 0 / 2%);
-      }
-      .match-top { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
-      .match-title { margin: 0 0 5px; font-size: 15px; font-weight: 900; }
-      .match-meta { color: var(--muted); font-size: 11px; }
-      .live-pill, .badge {
-        display: inline-flex; align-items: center; border-radius: 999px;
-        padding: 5px 8px; font-size: 9px; font-weight: 950; letter-spacing: .08em; text-transform: uppercase;
-      }
-      .live-pill { border: 1px solid rgb(255 107 0 / 55%); color: var(--gold); background: rgb(255 107 0 / 10%); }
-      .match-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
-      .match-prize { color: #ddd5cc; font-size: 11px; }
-      .match-prize strong { color: var(--gold); }
-      .join-button { padding: 8px 12px; }
-      .bundle-rail {
-        display: grid; grid-auto-columns: minmax(155px, 1fr); grid-auto-flow: column;
-        gap: 11px; overflow-x: auto; padding: 2px 2px 12px; scroll-snap-type: x mandatory;
-        scrollbar-color: #78400f #171719;
-      }
-      .bundle-card {
-        min-height: 218px; position: relative; overflow: hidden; scroll-snap-align: start;
-        display: flex; flex-direction: column; justify-content: end;
-        padding: 12px; border: 1px solid var(--line); border-radius: 15px;
-        background: linear-gradient(155deg, var(--tone), #191719 61%, #111113);
-        box-shadow: 0 0 17px color-mix(in srgb, var(--tone), transparent 78%);
-      }
-      .bundle-card::before {
-        content: attr(data-glyph); position: absolute; right: 12px; top: 22px; z-index: 0;
-        font-size: 64px; filter: drop-shadow(0 5px 14px rgb(0 0 0 / 60%));
-      }
-      .bundle-card::after {
-        content: ""; position: absolute; inset: 30% 0 0;
-        background: linear-gradient(transparent, rgb(13 13 15 / 95%));
-      }
-      .bundle-card > * { position: relative; z-index: 1; }
-      .badge.legendary { color: #1c1205; background: var(--gold); }
-      .badge.mythic { color: #fff; background: #a53dff; box-shadow: 0 0 12px rgb(165 61 255 / 55%); }
-      .badge.epic { color: #fff; background: #e2465b; }
-      .badge.rare { color: #141414; background: #63cbff; }
-      .bundle-name { margin: 9px 0 2px; font-size: 13px; font-weight: 950; }
-      .bundle-caption { color: #d3ccc5; font-size: 10px; }
-      .carousel-controls { display: flex; gap: 6px; }
-      .carousel-controls button { border: 1px solid #393333; border-radius: 8px; padding: 6px 9px; background: #191719; }
-      .rules-card { margin-bottom: 9px; color: #c8c0b9; font-size: 12px; line-height: 1.65; }
-      .rules-card strong { color: var(--gold); }
-      .referral-card {
-        margin-top: 21px; padding: 16px; border: 1px solid #865018; border-radius: 15px;
-        background: linear-gradient(130deg, #261a10, #171719 68%);
-        box-shadow: 0 0 18px rgb(255 184 0 / 8%);
-      }
-      .referral-code-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
-      .referral-code {
-        flex: 1; min-width: 130px; border: 1px dashed #b96a14; border-radius: 9px;
-        padding: 10px 12px; color: var(--gold); background: #100e0d;
-        font-size: 17px; font-weight: 950; letter-spacing: .13em;
-      }
-      .referral-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 13px 0; }
-      .referral-stat { border: 1px solid #342a22; border-radius: 9px; padding: 9px; background: #141315; }
-      .referral-stat span { display: block; color: var(--muted); font-size: 10px; }
-      .referral-stat strong { display: block; margin-top: 4px; color: #f5e5ce; font-size: 12px; }
-      .referral-form { display: flex; gap: 8px; align-items: end; }
-      .referral-form .field-label { flex: 1; margin: 0; }
-      .referral-form .field { margin-top: 6px; text-transform: uppercase; }
-      .referral-note { margin: 11px 0 0; color: #a9a19a; font-size: 10px; line-height: 1.5; }
-      .bonus-settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .bonus-settings .field-label { margin-top: 0; }
-      [hidden] { display: none !important; }
-      .sound-on { border-color: var(--gold); color: var(--gold); }
-      dialog {
-        width: min(92vw, 410px); max-height: 88vh; overflow: auto; padding: 0;
-        border: 1px solid #754015; border-radius: 17px; color: #f7f5f2; background: #171719;
-        box-shadow: 0 20px 70px #000b, 0 0 24px rgb(255 107 0 / 18%);
-      }
-      dialog::backdrop { background: rgb(0 0 0 / 78%); backdrop-filter: blur(3px); }
-      .dialog-body { padding: 19px; }
-      .dialog-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
-      .dialog-header h2 { font-size: 17px; }
-      .close-button { border: 0; color: #c7bcb3; background: transparent; font-size: 22px; }
-      .field-label { display: block; margin: 14px 0 6px; color: #c9c1b9; font-size: 11px; font-weight: 800; }
-      .field {
-        width: 100%; border: 1px solid #49403a; border-radius: 9px; padding: 11px;
-        color: #fff; outline: none; background: #101012;
-      }
-      .field:focus { border-color: var(--orange); box-shadow: 0 0 0 2px rgb(255 107 0 / 15%); }
-      .notice { margin: 12px 0; padding: 10px; border-left: 3px solid var(--gold); color: #d8cfc6; background: #211d18; font-size: 11px; line-height: 1.55; }
-      .qr-wrap { display: grid; place-items: center; min-height: 190px; border: 1px solid #3d332b; border-radius: 12px; background: #fff; }
-      .qr-wrap img { width: 176px; height: 176px; image-rendering: pixelated; }
-      .payee { margin: 10px 0 0; text-align: center; color: #d6cec6; font-size: 11px; line-height: 1.6; }
-      .drawer-dialog { width: min(100vw, 460px); height: 100vh; max-height: 100vh; margin: 0 0 0 auto; border-radius: 18px 0 0 18px; }
-      .drawer-dialog .dialog-body { padding: max(20px, env(safe-area-inset-top)) 19px 24px; }
-      .admin-list { padding-left: 18px; color: #d1c9c2; font-size: 11px; line-height: 1.8; }
-      .toast {
-        position: fixed; z-index: 5; left: 50%; bottom: max(20px, env(safe-area-inset-bottom));
-        transform: translate(-50%, 15px); opacity: 0; pointer-events: none; transition: .2s ease;
-        max-width: calc(100vw - 30px); padding: 11px 15px; border: 1px solid #794215; border-radius: 10px;
-        background: #211a14; box-shadow: 0 8px 24px #0009; color: #f8e6d3; font-size: 12px;
-      }
-      .toast.show { transform: translate(-50%, 0); opacity: 1; }
-      footer { margin-top: 28px; color: #77716c; text-align: center; font-size: 10px; line-height: 1.6; }
-      @media (min-width: 620px) {
-        .app { padding-top: 24px; }
-        .matches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .bundle-rail { grid-auto-columns: 170px; }
-      }
-      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
-    </style>
-  </head>
-  <body>
-    <main class="app">
-      <header>
-        <img id="brandLogo" class="brand-mark" alt="Power Play logo" hidden>
-        <span id="brandFallback" class="brand-fallback" aria-hidden="true">⚔</span>
-        <div class="brand-name">POWER <span>PLAY</span></div>
-        <div class="header-actions">
-          <button id="soundButton" class="sound-button" type="button" aria-pressed="false">♪ SOUND OFF</button>
-          <button id="adminButton" class="icon-button" type="button" aria-label="Open admin panel">ADMIN</button>
-        </div>
-      </header>
+<div id="appShell" class="wrap" hidden>
+<header><div class="brand"><img id="appLogo" class="brand-mark" src="logo.png" alt="Power Play logo"><strong class="brand-name">POWER <span>PLAY</span></strong></div><div class="header-actions"><button class="button small" id="openSettings">⚙ SETTINGS</button><button class="button small" id="alertsButton">🔔 <span id="alertCount">0</span></button><button class="button small" id="adminOpen">ADMIN</button></div></header>
+<section class="hero"><p class="eyebrow">SURVIVOR LOBBY · SEASON 07</p><h1 id="welcomeTitle">Ready for the drop?</h1><p class="muted">Join the arena, explore bundles, invite your squad.</p><div class="row"><div><span class="wallet-label">ARENA WALLET</span><div class="wallet-value" id="walletValue">₹0.00</div></div><div class="actions"><button class="primary" data-go="deposit">+ DEPOSIT</button><button class="secondary" data-open-withdraw>WITHDRAW</button></div></div></section>
+<nav class="app-nav" aria-label="Power Play navigation"><button class="tab" data-page="lobby" aria-current="page">LOBBY</button><button class="tab" data-page="deposit">DEPOSIT</button><button class="tab" data-page="profile">PROFILE</button><button class="tab" data-page="settings">SETTINGS</button><button class="tab" data-page="history">HISTORY</button><button class="tab" data-page="rules">RULES</button></nav>
+<main>
+<section id="page-lobby" data-screen><div class="row"><div><h2 class="page-title">Live matches</h2><p class="subtitle">Choose a mode and confirm entry.</p></div><span class="tag">● OPEN SLOTS</span></div><div id="matchList" class="grid two"></div>
+<div class="row"><div><h2 class="section-title">Bundles Showcase</h2><p class="subtitle">Battle-ready character looks.</p></div><div class="actions"><button class="secondary small" id="bundlePrev">‹</button><button class="secondary small" id="bundleNext">›</button></div></div>
+<div class="bundle-rail" id="bundleRail">
+<article class="bundle" style="--tone:#9b3c10" data-glyph="🔥"><span class="badge">Legendary</span><h3>Inferno Vanguard</h3><small>Ashen armor · Ember trail</small></article>
+<article class="bundle" style="--tone:#543078" data-glyph="🌙"><span class="badge Mythic">Mythic</span><h3>Moonlit Ronin</h3><small>Shadow blade · Lunar mask</small></article>
+<article class="bundle" style="--tone:#863544" data-glyph="🐉"><span class="badge Epic">Epic</span><h3>Crimson Wyrm</h3><small>Scale jacket · Dragon flare</small></article>
+<article class="bundle" style="--tone:#23645f" data-glyph="🌊"><span class="badge">Legendary</span><h3>Tidal Phantom</h3><small>Deep-sea gear · Wave effect</small></article>
+<article class="bundle" style="--tone:#78601d" data-glyph="☀️"><span class="badge Epic">Epic</span><h3>Solar Outrider</h3><small>Sunforge suit · Gold visor</small></article>
+<article class="bundle" style="--tone:#325076" data-glyph="❄️"><span class="badge Mythic">Mythic</span><h3>Frostbyte Ace</h3><small>Cryo-tech kit · Ice sparks</small></article>
+<article class="bundle" style="--tone:#46503a" data-glyph="🌿"><span class="badge">Legendary</span><h3>Verdant Stalker</h3><small>Jungle weave · Leaf camo</small></article></div>
+<section class="panel"><div class="row"><div><h2 class="section-title" style="margin:0">Referral &amp; Bonus</h2><p class="subtitle">Invite friends to Power Play.</p></div><span class="tag">REWARDS</span></div>
+<div class="row"><strong class="wallet-value" id="myReferralCode"></strong><div class="actions"><button class="secondary small" id="copyReferral">COPY</button><button class="secondary small" id="shareReferral">SHARE</button></div></div>
+<div class="stat-grid" style="margin:12px 0"><div class="stat"><span>Total Invites</span><strong id="refTotal">0</strong></div><div class="stat"><span>Completed</span><strong id="refCompleted">0</strong></div><div class="stat"><span>Pending Bonus</span><strong id="refPending">₹0</strong></div><div class="stat"><span>Credited Bonus</span><strong id="refCredited">₹0</strong></div></div>
+<form id="applyCodeForm"><label class="field-label">Apply invite code (one/account)<div class="row"><input class="field" id="applyCode" placeholder="PP-XXXX" maxlength="7" required><button class="primary">APPLY</button></div></label></form><p class="tiny">Referral verification is device-local. Referrer bonuses require a paid match and admin review.</p></section></section>
 
-      <section class="hero" aria-label="Player wallet">
-        <p class="eyebrow">Survivor lobby · season 07</p>
-        <h1>Ready for the drop?</h1>
-        <p class="hero-copy">Join a clash, claim your spot, and explore this season's battle-ready bundle collection.</p>
-        <div class="wallet-row">
-          <div><div class="wallet-label">ARENA WALLET</div><div class="wallet-amount" id="walletAmount">₹0.00</div></div>
-          <div class="button-row">
-            <button class="primary-button" type="button" data-open="depositDialog">+ DEPOSIT</button>
-            <button class="secondary-button" type="button" data-open="withdrawDialog">WITHDRAW</button>
-          </div>
-        </div>
-      </section>
+<section id="page-deposit" data-screen hidden><h2 class="page-title">Deposit</h2><p class="subtitle">Super.Money UPI. Admin verification required.</p><div class="panel">
+<div class="notice">A 12-digit UTR is only a reference, not payment proof. Submission stays pending; wallet credit follows independent verification and admin approval.</div><div class="row"><div class="qr-wrap"><img id="paymentQr" width="180" height="180" alt="Super.Money UPI QR" hidden><span id="qrFallback" class="tiny">QR is included in the APK build.</span></div><div><strong>Mr. AJAY KUMAR</strong><p class="tiny">UPI ID · <code id="upiId">7380689643@superyes</code></p><button class="secondary small" id="copyUpi">COPY UPI ID</button></div></div>
+<form id="depositForm" class="form-grid two"><label class="field-label">Amount (₹)<input class="field" id="depositAmount" type="number" min="1" step="1" required></label><label class="field-label">12-digit numeric UTR<input class="field" id="depositUtr" inputmode="numeric" pattern="[0-9]{12}" minlength="12" maxlength="12" required></label><button class="primary">SUBMIT UTR</button></form></div><h3 class="section-title">Deposit history</h3><div id="depositHistory" class="list"></div></section>
 
-      <nav class="tabs" aria-label="Main navigation">
-        <button class="tab" id="lobbyTab" type="button" role="tab" aria-selected="true" aria-controls="lobbyPanel">LOBBY</button>
-        <button class="tab" id="rulesTab" type="button" role="tab" aria-selected="false" aria-controls="rulesPanel">RULES &amp; TERMS</button>
-      </nav>
+<section id="page-profile" data-screen hidden><h2 class="page-title">Profile</h2><p class="subtitle">Player identity and stats.</p><div class="panel"><div class="row"><div class="avatar" id="avatar">⚔</div><div><h2 id="profileIgn"></h2><p id="profileContact" class="tiny"></p><span class="tag">UID <span id="profileUid"></span></span></div></div><div class="stat-grid" style="margin:15px 0"><div class="stat"><span>Wallet</span><strong id="profileBalance"></strong></div><div class="stat"><span>Matches</span><strong id="profileMatches"></strong></div><div class="stat"><span>Wins</span><strong id="profileWins"></strong></div><div class="stat"><span>Earnings</span><strong id="profileEarnings"></strong></div></div><div class="row"><strong id="profileCode" class="wallet-value"></strong><div class="actions"><button class="secondary small" id="profileCopy">COPY CODE</button><button class="secondary small" id="profileShare">SHARE</button></div></div><button class="primary" id="editProfile">EDIT PROFILE</button></div></section>
 
-      <section id="lobbyPanel" role="tabpanel" aria-labelledby="lobbyTab">
-        <div class="section-heading">
-          <div><h2>Live matches</h2><p class="section-subtitle">Pick your mode and join the arena.</p></div>
-          <span class="section-tag">● OPEN SLOTS</span>
-        </div>
-        <div class="matches">
-          <article class="match-card">
-            <div class="match-top"><div><h3 class="match-title">Bermuda Blitz</h3><div class="match-meta">Solo · Starts in 12 min · 36 / 48</div></div><span class="live-pill">OPEN</span></div>
-            <div class="match-bottom"><span class="match-prize">Entry <strong>₹10</strong> · Prize ₹800</span><button class="primary-button join-button" data-match="Bermuda Blitz" data-entry="10">JOIN MATCH</button></div>
-          </article>
-          <article class="match-card">
-            <div class="match-top"><div><h3 class="match-title">Factory Firestorm</h3><div class="match-meta">Squad · Starts in 28 min · 8 / 12</div></div><span class="live-pill">OPEN</span></div>
-            <div class="match-bottom"><span class="match-prize">Entry <strong>₹50</strong> · Prize ₹2,000</span><button class="primary-button join-button" data-match="Factory Firestorm" data-entry="50">JOIN MATCH</button></div>
-          </article>
-        </div>
+<section id="page-settings" data-screen hidden><h2 class="page-title">Settings</h2><div class="panel"><label class="field-label">Language<select id="languageSelect" class="field"><option value="en">English</option><option value="hi">Hinglish</option></select></label><div class="actions" style="margin:12px 0"><button class="secondary" data-go="history">MY MATCH &amp; TRANSACTION HISTORY</button><button class="secondary" data-go="rules">RULES, FAIR PLAY &amp; TERMS</button></div><h3 class="section-title">Support / Help</h3><p class="muted">Contact the account administrator. Never send passwords, UPI PINs, or OTPs.</p><button class="secondary" id="logoutButton">LOG OUT</button></div></section>
+<section id="page-history" data-screen hidden><h2 class="page-title">History</h2><h3 class="section-title">Matches</h3><div id="matchHistory" class="list"></div><h3 class="section-title">Transactions</h3><div id="transactionHistory" class="list"></div></section>
+<section id="page-rules" data-screen hidden><h2 class="page-title">Rules, Fair Play &amp; Terms</h2><article class="card"><strong>Fair play:</strong> No cheats, solo teaming, harassment, or match manipulation.</article><article class="card"><strong>Entry:</strong> Review match fee and details; confirmed entry is deducted from the local demo wallet.</article><article class="card"><strong>Payments:</strong> UTR is not proof; deposits require independent review and admin approval.</article><article class="card"><strong>Referrals:</strong> One code per account. Device-local demo balances are not production-safe.</article><article class="card"><strong>Privacy:</strong> This client has no production auth, payment, or tournament backend. It is not affiliated with any game publisher.</article></section>
+<section id="page-admin" data-screen hidden><h2 class="page-title">Admin</h2><div id="adminLock" class="panel"><form id="adminPinForm"><label class="field-label">PIN<input class="field" id="adminPin" type="password" inputmode="numeric" maxlength="4" required></label><button class="primary">UNLOCK</button></form></div><div id="adminPanel" class="panel" hidden><h3>Deposit review</h3><div id="adminDeposits" class="list"></div><h3>Withdrawal requests</h3><div id="adminWithdrawals" class="list"></div><h3>Referral payouts</h3><div id="adminReferrals" class="list"></div><h3>Add/edit match</h3><form id="matchForm" class="form-grid two"><input id="matchId" type="hidden"><label class="field-label">Name<input id="matchName" class="field" required></label><label class="field-label">Entry<input id="matchFee" class="field" type="number" min="0" required></label><label class="field-label">Prize<input id="matchPrize" class="field" type="number" min="0" required></label><label class="field-label">Room ID<input id="roomId" class="field"></label><label class="field-label">Password<input id="roomPassword" class="field"></label><label class="field-label">Status<select id="matchStatus" class="field"><option>Open</option><option>Full</option><option>Completed</option></select></label><label class="field-label">Winner mobile/email (optional)<input id="matchWinner" class="field"></label><label class="field-label">Winner amount ₹<input id="winnerAmount" class="field" type="number" min="0" value="0"></label><button class="primary">SAVE MATCH</button></form><div id="adminMatches" class="list"></div><h3>UPI account</h3><form id="upiForm"><input id="upiEdit" class="field" required><button class="secondary">SAVE UPI</button></form><h3>Bonus settings</h3><form id="bonusForm" class="form-grid two"><label class="field-label">Welcome ₹<input id="welcomeBonus" class="field" type="number" min="0"></label><label class="field-label">Referrer ₹<input id="referrerBonus" class="field" type="number" min="0"></label><button class="primary">SAVE BONUSES</button></form></div></section>
+</main><footer>Power Play · local demo only · play responsibly</footer></div>
 
-        <section class="referral-card" aria-labelledby="referralTitle">
-          <div class="section-heading" style="margin:0">
-            <div><h2 id="referralTitle">Referral &amp; Bonus</h2><p class="section-subtitle">Invite friends to Power Play.</p></div>
-            <span class="section-tag">REWARDS</span>
-          </div>
-          <div class="referral-code-row">
-            <strong class="referral-code" id="inviteCode">PP-----</strong>
-            <button class="secondary-button" id="copyInvite" type="button">COPY</button>
-            <button class="secondary-button" id="shareInvite" type="button">SHARE</button>
-          </div>
-          <div class="referral-stats" aria-live="polite">
-            <div class="referral-stat"><span>Invites tracked</span><strong id="referralCount">0</strong></div>
-            <div class="referral-stat"><span>Welcome bonus</span><strong id="welcomeStat">Apply a code</strong></div>
-            <div class="referral-stat"><span>First match</span><strong id="firstMatchStat">Not played</strong></div>
-            <div class="referral-stat"><span>Referrer bonus</span><strong id="referrerBonusStat">Not triggered</strong></div>
-          </div>
-          <form id="referralForm" class="referral-form">
-            <label class="field-label" for="referralInput">Have an invite code?
-              <input class="field" id="referralInput" type="text" pattern="PP-[A-Z0-9]{4}" maxlength="7" placeholder="PP-AB12" autocomplete="off" required>
-            </label>
-            <button class="primary-button" id="applyReferral" type="submit">APPLY</button>
-          </form>
-          <p class="referral-note" id="referralNotice">Apply one valid-format code for the configured welcome bonus. The referrer bonus is recorded after your first match. Referral totals are local demo stats until a server is connected.</p>
-        </section>
-
-        <div class="section-heading">
-          <div><h2>Bundles Showcase</h2><p class="section-subtitle">Fresh looks for your next drop.</p></div>
-          <div class="carousel-controls"><button id="bundlePrev" type="button" aria-label="Previous bundles">‹</button><button id="bundleNext" type="button" aria-label="Next bundles">›</button></div>
-        </div>
-        <div class="bundle-rail" id="bundleRail" aria-label="Character bundles and skins">
-          <article class="bundle-card" style="--tone:#9b3c10" data-glyph="🔥"><span class="badge legendary">Legendary</span><h3 class="bundle-name">Inferno Vanguard</h3><span class="bundle-caption">Ashen armor · Ember trail</span></article>
-          <article class="bundle-card" style="--tone:#543078" data-glyph="🌙"><span class="badge mythic">Mythic</span><h3 class="bundle-name">Moonlit Ronin</h3><span class="bundle-caption">Shadow blade · Lunar mask</span></article>
-          <article class="bundle-card" style="--tone:#863544" data-glyph="🐉"><span class="badge epic">Epic</span><h3 class="bundle-name">Crimson Wyrm</h3><span class="bundle-caption">Scale jacket · Dragon flare</span></article>
-          <article class="bundle-card" style="--tone:#23645f" data-glyph="🌊"><span class="badge legendary">Legendary</span><h3 class="bundle-name">Tidal Phantom</h3><span class="bundle-caption">Deep-sea gear · Wave effect</span></article>
-          <article class="bundle-card" style="--tone:#78601d" data-glyph="☀️"><span class="badge epic">Epic</span><h3 class="bundle-name">Solar Outrider</h3><span class="bundle-caption">Sunforge suit · Gold visor</span></article>
-          <article class="bundle-card" style="--tone:#325076" data-glyph="❄️"><span class="badge mythic">Mythic</span><h3 class="bundle-name">Frostbyte Ace</h3><span class="bundle-caption">Cryo-tech kit · Ice sparks</span></article>
-          <article class="bundle-card" style="--tone:#59412e" data-glyph="🦅"><span class="badge rare">Rare</span><h3 class="bundle-name">Dustland Scout</h3><span class="bundle-caption">Ranger kit · Dune goggles</span></article>
-          <article class="bundle-card" style="--tone:#46503a" data-glyph="🌿"><span class="badge legendary">Legendary</span><h3 class="bundle-name">Verdant Stalker</h3><span class="bundle-caption">Jungle weave · Leaf camo</span></article>
-        </div>
-      </section>
-
-      <section id="rulesPanel" role="tabpanel" aria-labelledby="rulesTab" hidden>
-        <div class="section-heading"><div><h2>Rules &amp; Terms</h2><p class="section-subtitle">Play fair. Keep the arena safe for everyone.</p></div></div>
-        <article class="rules-card"><strong>Fair play:</strong> Cheats, teaming in solo modes, harassment, and match manipulation may result in removal from a match.</article>
-        <article class="rules-card"><strong>Joining:</strong> Check the mode, entry amount, and start time before joining. Entry is deducted only after you confirm a match spot.</article>
-        <article class="rules-card"><strong>Payments:</strong> Keep your payment reference. Deposits remain pending until verified by the payment provider; never share your UPI PIN or OTP.</article>
-        <article class="rules-card"><strong>Referrals:</strong> One invite code may be applied per local profile. Bonus values and referral activity are demo state and are not backed by a server.</article>
-        <article class="rules-card"><strong>Withdrawals:</strong> Review your UPI ID and amount before submitting a request. Requests are subject to account and payment checks.</article>
-        <article class="rules-card"><strong>Notice:</strong> This lobby is a front-end demonstration. Match, wallet, and request data is stored only on this device and is not connected to a tournament or payment backend.</article>
-      </section>
-      <footer>Power Play · Play responsibly · This app is not affiliated with any game publisher.</footer>
-    </main>
-
-    <dialog id="depositDialog" aria-labelledby="depositTitle">
-      <div class="dialog-body">
-        <div class="dialog-header"><h2 id="depositTitle">Add funds</h2><button class="close-button" data-close aria-label="Close">×</button></div>
-        <div class="notice">Scan to pay with Super.Money. Only submit the 12-digit UTR after payment. Deposits stay pending until verified by an authorized payment service.</div>
-        <div class="qr-wrap"><img id="paymentQr" alt="Super.Money UPI payment QR" hidden><span id="qrFallback" style="color:#332b24;text-align:center;padding:16px;font-size:12px">Payment QR is included in the APK build.</span></div>
-        <p class="payee"><strong>Mr. AJAY KUMAR</strong><br>UPI ID: 7380689643@superyes</p>
-        <form id="depositForm">
-          <label class="field-label" for="depositAmount">Payment amount (₹)</label><input class="field" id="depositAmount" type="number" min="1" step="1" required>
-          <label class="field-label" for="utrInput">12-digit UTR</label><input class="field" id="utrInput" inputmode="numeric" pattern="[0-9]{12}" minlength="12" maxlength="12" placeholder="Enter your 12-digit UTR" required>
-          <div style="margin-top:14px"><button class="primary-button" type="submit">SUBMIT FOR VERIFICATION</button></div>
-        </form>
-        <p class="payee" id="depositStatus" aria-live="polite"></p>
-      </div>
-    </dialog>
-
-    <dialog id="withdrawDialog" class="drawer-dialog" aria-labelledby="withdrawTitle">
-      <div class="dialog-body">
-        <div class="dialog-header"><h2 id="withdrawTitle">Withdrawal request</h2><button class="close-button" data-close aria-label="Close">×</button></div>
-        <p class="section-subtitle">Requests are saved on this device and are not processed without a connected backend.</p>
-        <form id="withdrawForm">
-          <label class="field-label" for="withdrawAmount">Amount (₹)</label><input class="field" id="withdrawAmount" type="number" min="1" step="1" required>
-          <label class="field-label" for="withdrawUpi">Your UPI ID</label><input class="field" id="withdrawUpi" type="text" autocomplete="off" placeholder="name@bank" required>
-          <div style="margin-top:14px"><button class="primary-button" type="submit">SAVE REQUEST</button></div>
-        </form>
-      </div>
-    </dialog>
-
-    <dialog id="adminDialog" aria-labelledby="adminTitle">
-      <div class="dialog-body">
-        <div class="dialog-header"><h2 id="adminTitle">Admin panel</h2><button class="close-button" data-close aria-label="Close">×</button></div>
-        <form id="adminForm"><label class="field-label" for="adminPin">Admin PIN</label><input class="field" id="adminPin" type="password" inputmode="numeric" maxlength="4" required><div style="margin-top:14px"><button class="primary-button" type="submit">UNLOCK</button></div></form>
-        <div id="adminContent" hidden>
-          <div class="notice">Demo admin view. PIN checks and bonus settings are stored client-side and cannot authorize real wallet or match changes.</div>
-          <p class="section-subtitle">Local pending deposit submissions:</p><ul id="adminDeposits" class="admin-list"></ul>
-          <p class="section-subtitle">Local withdrawal requests:</p><ul id="adminWithdrawals" class="admin-list"></ul>
-          <p class="section-subtitle" id="adminReferralStats"></p>
-          <form id="bonusSettingsForm">
-            <label class="field-label">Referral bonus settings</label>
-            <div class="bonus-settings">
-              <label class="field-label" for="welcomeBonusInput">Welcome (₹)<input class="field" id="welcomeBonusInput" type="number" min="0" max="10000" step="1" required></label>
-              <label class="field-label" for="referrerBonusInput">Referrer (₹)<input class="field" id="referrerBonusInput" type="number" min="0" max="10000" step="1" required></label>
-            </div>
-            <button class="primary-button" type="submit">SAVE BONUS SETTINGS</button>
-          </form>
-        </div>
-      </div>
-    </dialog>
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script>
-      (() => {
-        const storageKey = "power-play-v1";
-        const savedState = JSON.parse(localStorage.getItem(storageKey) || "{}");
-        const makeReferralCode = () => {
-          const alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-          const random = new Uint8Array(4);
-          if (window.crypto?.getRandomValues) window.crypto.getRandomValues(random);
-          else for (let i = 0; i < random.length; i += 1) random[i] = Math.floor(Math.random() * 256);
-          return "PP-" + Array.from(random, (value) => alphabet[value % alphabet.length]).join("");
-        };
-        const state = {
-          ...savedState,
-          balance: Number(savedState.balance) || 0,
-          deposits: Array.isArray(savedState.deposits) ? savedState.deposits : [],
-          withdrawals: Array.isArray(savedState.withdrawals) ? savedState.withdrawals : [],
-          joined: Array.isArray(savedState.joined) ? savedState.joined : [],
-          referral: {
-            code: savedState.referral?.code || makeReferralCode(),
-            appliedCode: savedState.referral?.appliedCode || "",
-            welcomeCredited: Number(savedState.referral?.welcomeCredited) || 0,
-            referrerBonusConfigured: Number(savedState.referral?.referrerBonusConfigured) || 0,
-            referrerBonusPending: Number(savedState.referral?.referrerBonusPending) || 0,
-            firstMatchCompleted: Boolean(savedState.referral?.firstMatchCompleted),
-            referralsCount: Number(savedState.referral?.referralsCount) || 0
-          },
-          bonusSettings: {
-            welcome: Number.isInteger(savedState.bonusSettings?.welcome) ? savedState.bonusSettings.welcome : 10,
-            referrer: Number.isInteger(savedState.bonusSettings?.referrer) ? savedState.bonusSettings.referrer : 15
-          }
-        };
-        if (!/^PP-[A-Z0-9]{4}$/.test(state.referral.code)) state.referral.code = makeReferralCode();
-        const wallet = document.getElementById("walletAmount");
-        const toast = document.getElementById("toast");
-        const money = (value) => `₹${Number(value).toFixed(2)}`;
-        const save = () => localStorage.setItem(storageKey, JSON.stringify(state));
-        let toastTimer;
-        const notify = (message) => {
-          toast.textContent = message;
-          toast.classList.add("show");
-          clearTimeout(toastTimer);
-          toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
-        };
-        const updateWallet = () => { wallet.textContent = money(state.balance); };
-        const renderReferral = () => {
-          document.getElementById("inviteCode").textContent = state.referral.code;
-          document.getElementById("referralCount").textContent = String(state.referral.referralsCount);
-          document.getElementById("welcomeStat").textContent = state.referral.appliedCode
-            ? `${money(state.referral.welcomeCredited)} demo credit`
-            : `${money(state.bonusSettings.welcome)} on code apply`;
-          document.getElementById("firstMatchStat").textContent = state.referral.firstMatchCompleted ? "Completed" : "Not played";
-          document.getElementById("referrerBonusStat").textContent = state.referral.firstMatchCompleted && state.referral.appliedCode
-            ? `${money(state.referral.referrerBonusPending)} pending backend`
-            : state.referral.appliedCode ? `${money(state.referral.referrerBonusConfigured)} after first match` : "Apply a code first";
-          document.getElementById("referralInput").value = state.referral.appliedCode;
-          const locked = Boolean(state.referral.appliedCode || state.referral.firstMatchCompleted);
-          document.getElementById("referralInput").disabled = locked;
-          document.getElementById("applyReferral").disabled = locked;
-          document.getElementById("referralNotice").textContent = state.referral.appliedCode
-            ? `Code ${state.referral.appliedCode} is recorded on this device. The ${money(state.referral.referrerBonusConfigured)} referrer reward becomes pending after your first match; cross-account credit needs a backend.`
-            : "Apply one invite code before your first match for the configured welcome demo credit. Codes and referral totals are not server-validated.";
-        };
-        const refreshAdmin = () => {
-          const render = (items, node, label) => {
-            node.replaceChildren();
-            if (!items.length) { node.textContent = "No local " + label + "."; return; }
-            items.forEach((item) => {
-              const li = document.createElement("li");
-              li.textContent = `${item.amount ? money(item.amount) + " · " : ""}${item.reference || item.upi} · ${item.status}`;
-              node.append(li);
-            });
-          };
-          render(state.deposits, document.getElementById("adminDeposits"), "deposit submissions");
-          render(state.withdrawals, document.getElementById("adminWithdrawals"), "withdrawal requests");
-          document.getElementById("adminReferralStats").textContent =
-            `Local referral count: ${state.referral.referralsCount} · Applied code: ${state.referral.appliedCode || "none"} · Pending referrer bonus: ${money(state.referral.referrerBonusPending)}`;
-        };
-        updateWallet();
-        renderReferral();
-        document.getElementById("welcomeBonusInput").value = String(state.bonusSettings.welcome);
-        document.getElementById("referrerBonusInput").value = String(state.bonusSettings.referrer);
-        save();
-        document.querySelectorAll(".join-button").forEach((button) => {
-          if (state.joined.includes(button.dataset.match)) {
-            button.textContent = "JOINED";
-            button.disabled = true;
-          }
-        });
-        const logo = document.getElementById("brandLogo");
-        logo.addEventListener("load", () => { logo.hidden = false; document.getElementById("brandFallback").hidden = true; });
-        logo.addEventListener("error", () => { logo.hidden = true; });
-        if (document.documentElement.dataset.logo === "available") logo.src = "logo.png";
-        if (document.documentElement.dataset.qr === "available") {
-          const qr = document.getElementById("paymentQr");
-          qr.src = "payment-qr.png";
-          qr.hidden = false;
-          document.getElementById("qrFallback").hidden = true;
-        }
-        document.querySelectorAll("[data-open]").forEach((button) => button.addEventListener("click", () => document.getElementById(button.dataset.open).showModal()));
-        document.querySelectorAll("[data-close]").forEach((button) => button.addEventListener("click", () => button.closest("dialog").close()));
-        document.querySelectorAll("dialog").forEach((dialog) => dialog.addEventListener("click", (event) => {
-          if (event.target === dialog) dialog.close();
-        }));
-        document.getElementById("lobbyTab").addEventListener("click", (event) => {
-          event.currentTarget.setAttribute("aria-selected", "true");
-          document.getElementById("rulesTab").setAttribute("aria-selected", "false");
-          document.getElementById("lobbyPanel").hidden = false;
-          document.getElementById("rulesPanel").hidden = true;
-        });
-        document.getElementById("rulesTab").addEventListener("click", (event) => {
-          event.currentTarget.setAttribute("aria-selected", "true");
-          document.getElementById("lobbyTab").setAttribute("aria-selected", "false");
-          document.getElementById("rulesPanel").hidden = false;
-          document.getElementById("lobbyPanel").hidden = true;
-        });
-        document.getElementById("bundlePrev").addEventListener("click", () => document.getElementById("bundleRail").scrollBy({ left: -350, behavior: "smooth" }));
-        document.getElementById("bundleNext").addEventListener("click", () => document.getElementById("bundleRail").scrollBy({ left: 350, behavior: "smooth" }));
-        const inviteUrl = () => {
-          const url = new URL(window.location.href);
-          url.searchParams.set("ref", state.referral.code);
-          return url.toString();
-        };
-        const copyText = async (value) => {
-          if (navigator.clipboard?.writeText) {
-            try {
-              await navigator.clipboard.writeText(value);
-              return true;
-            } catch {}
-          }
-          const field = document.createElement("textarea");
-          field.value = value;
-          field.style.position = "fixed";
-          field.style.opacity = "0";
-          document.body.append(field);
-          field.select();
-          const copied = document.execCommand("copy");
-          field.remove();
-          return copied;
-        };
-        document.getElementById("copyInvite").addEventListener("click", async () => {
-          const copied = await copyText(inviteUrl());
-          notify(copied ? "Invite link copied." : "Could not copy the invite link on this device.");
-        });
-        document.getElementById("shareInvite").addEventListener("click", async () => {
-          const url = inviteUrl();
-          if (navigator.share) {
-            try {
-              await navigator.share({ title: "Power Play", text: `Join me on Power Play with invite code ${state.referral.code}.`, url });
-              return;
-            } catch (error) {
-              if (error.name === "AbortError") return;
-            }
-          }
-          const copied = await copyText(url);
-          notify(copied ? "Invite link copied for sharing." : "Sharing is unavailable on this device.");
-        });
-        document.getElementById("referralInput").addEventListener("input", (event) => {
-          event.currentTarget.value = event.currentTarget.value.toUpperCase();
-        });
-        const inboundCode = new URLSearchParams(window.location.search).get("ref");
-        if (inboundCode && /^PP-[A-Z0-9]{4}$/i.test(inboundCode) && !state.referral.appliedCode && !state.referral.firstMatchCompleted) {
-          document.getElementById("referralInput").value = inboundCode.toUpperCase();
-        }
-        document.getElementById("referralForm").addEventListener("submit", (event) => {
-          event.preventDefault();
-          const input = document.getElementById("referralInput");
-          const code = input.value.trim().toUpperCase();
-          if (!/^PP-[A-Z0-9]{4}$/.test(code)) return notify("Enter a code in PP-XXXX format.");
-          if (code === state.referral.code) return notify("You cannot apply your own invite code.");
-          if (state.referral.appliedCode || state.referral.firstMatchCompleted) return notify("An invite code can only be applied once, before your first match.");
-          state.referral.appliedCode = code;
-          state.referral.welcomeCredited = state.bonusSettings.welcome;
-          state.referral.referrerBonusConfigured = state.bonusSettings.referrer;
-          state.balance += state.bonusSettings.welcome;
-          save(); updateWallet(); renderReferral(); refreshAdmin();
-          notify(`${money(state.bonusSettings.welcome)} local demo welcome bonus added.`);
-        });
-        document.querySelectorAll(".join-button").forEach((button) => button.addEventListener("click", () => {
-          const fee = Number(button.dataset.entry);
-          if (state.joined.includes(button.dataset.match)) return notify("You already joined this match on this device.");
-          if (state.balance < fee) return notify("Insufficient wallet balance. Add funds first.");
-          if (!confirm(`Join ${button.dataset.match} for ${money(fee)}?`)) return;
-          state.balance -= fee;
-          state.joined.push(button.dataset.match);
-          if (!state.referral.firstMatchCompleted) {
-            state.referral.firstMatchCompleted = true;
-            if (state.referral.appliedCode) state.referral.referrerBonusPending = state.referral.referrerBonusConfigured;
-          }
-          save(); updateWallet(); renderReferral(); refreshAdmin(); button.textContent = "JOINED"; button.disabled = true;
-          notify(state.referral.referrerBonusPending ? `Match saved. ${money(state.referral.referrerBonusPending)} referrer bonus is pending backend credit.` : "Match spot saved on this device.");
-        }));
-        document.getElementById("depositForm").addEventListener("submit", (event) => {
-          event.preventDefault();
-          const amount = Number(document.getElementById("depositAmount").value);
-          const reference = document.getElementById("utrInput").value.trim();
-          if (!Number.isInteger(amount) || amount < 1 || !/^[0-9]{12}$/.test(reference)) return notify("Enter a valid amount and 12-digit UTR.");
-          if (state.deposits.some((item) => item.reference === reference)) return notify("That UTR was already submitted on this device.");
-          state.deposits.push({ amount, reference, status: "pending verification" });
-          save(); refreshAdmin();
-          document.getElementById("depositStatus").textContent = "Submitted locally as pending. No wallet credit was made.";
-          event.currentTarget.reset();
-          notify("Deposit submitted for verification.");
-        });
-        document.getElementById("withdrawForm").addEventListener("submit", (event) => {
-          event.preventDefault();
-          const amount = Number(document.getElementById("withdrawAmount").value);
-          const upi = document.getElementById("withdrawUpi").value.trim();
-          if (!Number.isInteger(amount) || amount < 1 || amount > state.balance) return notify("Enter an amount within your available balance.");
-          if (!/^[\w.-]+@[\w.-]+$/.test(upi)) return notify("Enter a valid UPI ID.");
-          state.withdrawals.push({ amount, upi, status: "pending (local demo)" });
-          state.balance -= amount; save(); updateWallet(); refreshAdmin(); event.currentTarget.reset();
-          document.getElementById("withdrawDialog").close(); notify("Local withdrawal request saved.");
-        });
-        document.getElementById("adminButton").addEventListener("click", () => document.getElementById("adminDialog").showModal());
-        document.getElementById("adminForm").addEventListener("submit", (event) => {
-          event.preventDefault();
-          if (document.getElementById("adminPin").value !== "1234") return notify("Incorrect admin PIN.");
-          document.getElementById("adminContent").hidden = false; refreshAdmin(); notify("Admin demo panel unlocked.");
-        });
-        document.getElementById("bonusSettingsForm").addEventListener("submit", (event) => {
-          event.preventDefault();
-          const welcome = Number(document.getElementById("welcomeBonusInput").value);
-          const referrer = Number(document.getElementById("referrerBonusInput").value);
-          if (!Number.isInteger(welcome) || !Number.isInteger(referrer) || welcome < 0 || referrer < 0 || welcome > 10000 || referrer > 10000) {
-            return notify("Bonus amounts must be whole rupee values from 0 to 10,000.");
-          }
-          state.bonusSettings = { welcome, referrer };
-          save(); renderReferral(); refreshAdmin();
-          notify("Bonus settings saved on this device for future referrals.");
-        });
-        let audioContext;
-        const soundButton = document.getElementById("soundButton");
-        const playTone = async () => {
-          const AudioContext = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContext) return notify("Web Audio is not supported on this device.");
-          audioContext ||= new AudioContext();
-          if (audioContext.state === "suspended") await audioContext.resume();
-          const oscillator = audioContext.createOscillator();
-          const gain = audioContext.createGain();
-          oscillator.type = "triangle"; oscillator.frequency.value = 660;
-          gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.12, audioContext.currentTime + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.18);
-          oscillator.connect(gain); gain.connect(audioContext.destination);
-          oscillator.start(); oscillator.stop(audioContext.currentTime + 0.19);
-        };
-        soundButton.addEventListener("click", async () => {
-          const enabled = soundButton.getAttribute("aria-pressed") !== "true";
-          soundButton.setAttribute("aria-pressed", String(enabled));
-          soundButton.classList.toggle("sound-on", enabled);
-          soundButton.textContent = enabled ? "♪ SOUND ON · TEST" : "♪ SOUND OFF";
-          if (enabled) await playTone();
-        });
-        soundButton.addEventListener("dblclick", playTone);
-      })();
-    </script>
-  </body>
+<dialog id="withdrawDrawer" class="drawer"><div class="panel"><div class="close-row"><h2>Withdraw</h2><button class="secondary" data-close>×</button></div><p class="notice">Amount is reserved pending admin review and refunded if rejected.</p><form id="withdrawForm"><label class="field-label">Amount<input id="withdrawAmount" class="field" type="number" min="1" required></label><label class="field-label">UPI ID<input id="withdrawUpi" class="field" required></label><button class="primary">REQUEST WITHDRAWAL</button></form><h3>Requests</h3><div id="withdrawHistory" class="list"></div></div></dialog>
+<dialog id="profileDialog"><div class="panel"><div class="close-row"><h2>Edit profile</h2><button class="secondary" data-close>×</button></div><form id="profileForm"><label class="field-label">IGN<input id="editIgn" class="field" required></label><label class="field-label">UID<input id="editUid" class="field" pattern="[0-9]{5,20}" required></label><button class="primary">SAVE</button></form></div></dialog>
+<div id="toast" class="toast" role="status"></div>
+<script>
+(()=>{"use strict";
+const KEY="power-play-v3",SESSION="power-play-session-v3",DEFAULT={accounts:{},matches:[{id:"bermuda",name:"Bermuda Blitz",mode:"Solo",entry:10,prize:800,slots:"36 / 48",status:"Open",roomId:"",roomPassword:""},{id:"factory",name:"Factory Firestorm",mode:"Squad",entry:50,prize:2000,slots:"8 / 12",status:"Open",roomId:"",roomPassword:""}],deposits:[],withdrawals:[],referrals:[],upi:"7380689643@superyes",welcomeBonus:10,referrerBonus:15};
+const $=id=>document.getElementById(id),money=n=>`₹${Number(n||0).toFixed(2)}`,norm=s=>String(s||"").trim().toLowerCase();
+let db;try{db={...DEFAULT,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch{db={...DEFAULT}}db.accounts||={};db.matches||=DEFAULT.matches;db.deposits||=[];db.withdrawals||=[];db.referrals||=[];db.upi||=DEFAULT.upi;db.welcomeBonus=Number.isInteger(db.welcomeBonus)?db.welcomeBonus:10;db.referrerBonus=Number.isInteger(db.referrerBonus)?db.referrerBonus:15;
+let accountId=localStorage.getItem(SESSION)||"",user=null,authMode="login",toastTimer,audio;
+const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
+const toast=s=>{$("toast").textContent=s;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2800)};
+const randomId=()=>crypto.randomUUID();
+const codeFor=()=>{const a="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";let c;do{const b=crypto.getRandomValues(new Uint8Array(4));c="PP-"+Array.from(b,x=>a[x%36]).join("")}while(Object.values(db.accounts).some(x=>x.referralCode===c));return c};
+const hash=async(p,s)=>{const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveBits"]),v=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(s),iterations:100000,hash:"SHA-256"},k,256);return Array.from(new Uint8Array(v),x=>x.toString(16).padStart(2,"0")).join("")};
+const refOwner=c=>db.referrals.some(x=>x.code===c)?undefined:Object.entries(db.accounts).find(([,a])=>a.referralCode===c);
+const tx=(a,item)=>a.transactions.push({id:randomId(),date:new Date().toISOString(),...item});
+const inviteUrl=()=>`${location.origin}${location.pathname}?ref=${encodeURIComponent(user.referralCode)}`;
+async function copy(s){try{await navigator.clipboard.writeText(s);return true}catch{const x=document.createElement("textarea");x.value=s;x.style.cssText="position:fixed;opacity:0";document.body.append(x);x.select();const ok=document.execCommand("copy");x.remove();return ok}}
+function stats(){const r=db.referrals.filter(x=>x.referrer===accountId);return{total:r.length,complete:r.filter(x=>x.status==="pending"||x.status==="credited").length,pending:r.filter(x=>x.status==="pending").reduce((n,x)=>n+x.amount,0),credited:r.filter(x=>x.status==="credited").reduce((n,x)=>n+x.amount,0)}}
+function setPage(name){document.querySelectorAll("[data-screen]").forEach(x=>x.hidden=x.id!==`page-${name}`);document.querySelectorAll("[data-page]").forEach(x=>x.setAttribute("aria-current",x.dataset.page===name?"page":"false"));window.scrollTo(0,0)}
+function item(title,lines,buttons=[]){const e=document.createElement("article");e.className="list-item";const h=document.createElement("h3");h.textContent=title;e.append(h);lines.forEach(s=>{const p=document.createElement("p");p.textContent=s;e.append(p)});if(buttons.length){const r=document.createElement("div");r.className="actions";buttons.forEach(b=>r.append(b));e.append(r)}return e}
+function action(label,what,id,primary=false){const b=document.createElement("button");b.type="button";b.className=(primary?"primary":"secondary")+" small";b.textContent=label;b.dataset.action=what;b.dataset.id=id;return b}
+function renderMatches(){const n=$("matchList");n.replaceChildren();db.matches.forEach(m=>{const joined=user.matches.find(x=>x.matchId===m.id),e=document.createElement("article");e.className="match";const h=document.createElement("h3");h.textContent=m.name;const meta=document.createElement("p");meta.className="match-meta";meta.textContent=`${m.mode||"Open"} · Entry ${money(m.entry)} · Prize ${money(m.prize)} · ${m.slots||"Open"} · ${m.status}`;const bottom=document.createElement("div");bottom.className="match-bottom";const fee=document.createElement("span");fee.innerHTML=`Entry <strong class="price">${money(m.entry)}</strong>`;bottom.append(fee);if(joined){const b=document.createElement("button");b.className="secondary small";b.textContent=joined.roomId?`ROOM ${joined.roomId} · PASS ${joined.roomPassword||"—"}`:"JOINED · ROOM PENDING";b.disabled=true;bottom.append(b)}else{const b=document.createElement("button");b.className="primary small";b.textContent="JOIN MATCH";b.dataset.join=m.id;b.disabled=m.status!=="Open";bottom.append(b)}e.append(h,meta,bottom);n.append(e)})}
+function renderHistory(){const m=$("matchHistory");m.replaceChildren();[...user.matches].reverse().forEach(x=>m.append(item(x.name,[`${new Date(x.date).toLocaleString()} · Fee ${money(x.entry)} · ${x.status}`,`Winnings ${money(x.winnings)}${x.roomId?` · Room ${x.roomId} · Password ${x.roomPassword||"—"}`:""}`])));if(!m.children.length)m.append(item("No matches yet",["Joined matches appear here."]));
+const all=[...user.transactions].sort((a,b)=>b.date.localeCompare(a.date)),t=$("transactionHistory");t.replaceChildren();all.forEach(x=>t.append(item(`${x.type.toUpperCase()} · ${money(x.amount)}`,[`${x.status} · ${new Date(x.date).toLocaleString()}`,`${x.detail||""}${x.utr?` · UTR ${x.utr}`:""}${x.upi?` · ${x.upi}`:""}`])));if(!all.length)t.append(item("No transactions yet",["Wallet activity appears here."]));
+const d=$("depositHistory");d.replaceChildren();user.transactions.filter(x=>x.type==="deposit").forEach(x=>d.append(item(`Deposit ${money(x.amount)}`,[`UTR ${x.utr} · ${x.status}`,new Date(x.date).toLocaleString()])));if(!d.children.length)d.append(item("No deposits",["New submissions show here."]));
+const w=$("withdrawHistory");w.replaceChildren();user.transactions.filter(x=>x.type==="withdrawal").forEach(x=>w.append(item(`Withdrawal ${money(x.amount)}`,[`${x.upi} · ${x.status}`,new Date(x.date).toLocaleString()])));if(!w.children.length)w.append(item("No withdrawal requests",["New requests show here."]))}
+function renderAdmin(){if($("adminPanel").hidden)return;$("upiEdit").value=db.upi;$("welcomeBonus").value=db.welcomeBonus;$("referrerBonus").value=db.referrerBonus;
+const lists=[["adminDeposits",db.deposits.filter(x=>x.status==="pending"),x=>item(`${db.accounts[x.account]?.ign||x.account} · ${money(x.amount)}`,[`UTR ${x.utr} · pending`,new Date(x.date).toLocaleString()],[action("APPROVE","approve-deposit",x.id,true),action("REJECT","reject-deposit",x.id)])],["adminWithdrawals",db.withdrawals.filter(x=>x.status==="pending"),x=>item(`${db.accounts[x.account]?.ign||x.account} · ${money(x.amount)}`,[`${x.upi} · pending`],[action("APPROVE","approve-withdraw",x.id,true),action("REJECT & REFUND","reject-withdraw",x.id)])],["adminReferrals",db.referrals.filter(x=>x.status==="pending"),x=>item(`${db.accounts[x.invitee]?.ign||"Invitee"} → ${db.accounts[x.referrer]?.ign||"Referrer"} · ${money(x.amount)}`,["First paid match completed · pending review"],[action("CREDIT","approve-referral",x.id,true),action("REJECT","reject-referral",x.id)])]];
+lists.forEach(([id,data,fn])=>{const n=$(id);n.replaceChildren();if(data.length)data.forEach(x=>n.append(fn(x)));else n.append(item("Nothing pending",["New requests appear here."]))});
+const n=$("adminMatches");n.replaceChildren();db.matches.forEach(m=>n.append(item(m.name,[`Entry ${money(m.entry)} · Prize ${money(m.prize)} · ${m.status}`,`Room ${m.roomId||"—"} · Password ${m.roomPassword||"—"}`],[action("EDIT","edit-match",m.id),action("DELETE","delete-match",m.id)])))}
+function render(){if(!user)return;$("walletValue").textContent=money(user.balance);$("welcomeTitle").textContent=`Ready for the drop, ${user.ign}?`;$("profileIgn").textContent=user.ign;$("profileContact").textContent=user.contact;$("profileUid").textContent=user.uid;$("avatar").textContent=user.ign.slice(0,1).toUpperCase();$("profileBalance").textContent=money(user.balance);$("profileMatches").textContent=user.matches.length;$("profileWins").textContent=user.wins;$("profileEarnings").textContent=money(user.earnings);$("myReferralCode").textContent=user.referralCode;$("profileCode").textContent=user.referralCode;$("upiId").textContent=db.upi;const qrReady=document.documentElement.dataset.qr==="available"&&db.upi===DEFAULT.upi;$("paymentQr").hidden=!qrReady;$("qrFallback").hidden=qrReady;$("qrFallback").textContent=db.upi===DEFAULT.upi?"QR is included in the APK build.":"UPI was changed. Ask the administrator to publish a matching QR.";const s=stats();$("refTotal").textContent=s.total;$("refCompleted").textContent=s.complete;$("refPending").textContent=money(s.pending);$("refCredited").textContent=money(s.credited);$("alertCount").textContent=user.notifications.filter(x=>!x.read).length;renderMatches();renderHistory();renderAdmin()}
+function boot(){user=db.accounts[accountId];if(!user){accountId="";localStorage.removeItem(SESSION);$("appShell").hidden=true;$("authScreen").hidden=false;return}$("authScreen").hidden=true;$("appShell").hidden=false;$("loginLogo").src="logo.png";$("appLogo").src="logo.png";render();setPage("lobby");const ref=new URLSearchParams(location.search).get("ref");if(ref&&!user.appliedCode)$("applyCode").value=ref.toUpperCase()}
+function authModeSet(m){authMode=m;$("registerFields").hidden=m!=="register";$("loginMode").setAttribute("aria-current",m==="login"?"page":"false");$("registerMode").setAttribute("aria-current",m==="register"?"page":"false");$("authSubmit").textContent=m==="register"?"CREATE ACCOUNT":"LOGIN";$("authError").textContent=""}
+$("loginMode").onclick=()=>authModeSet("login");$("registerMode").onclick=()=>authModeSet("register");
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();const contact=$("authContact").value.trim(),key=norm(contact),pass=$("authPassword").value;$("authError").textContent="";if(!/^(?:[^@\s]+@[^@\s]+\.[^@\s]+|\+?[0-9][0-9 ()-]{6,18})$/.test(contact))return $("authError").textContent="Enter a valid mobile number or email.";
+if(authMode==="register"){const ign=$("registerIgn").value.trim(),uid=$("registerUid").value.trim(),ref=$("registerReferral").value.trim().toUpperCase();if(!ign||! /^[0-9]{5,20}$/.test(uid))return $("authError").textContent="Enter an IGN and a 5–20 digit UID.";if(pass.length<8)return $("authError").textContent="Password needs at least 8 characters.";if(db.accounts[key])return $("authError").textContent="This mobile/email already has an account.";let owner=null;if(ref){if(!/^PP-[A-Z0-9]{4}$/.test(ref))return $("authError").textContent="Referral format must be PP-XXXX.";owner=refOwner(ref);if(!owner)return $("authError").textContent="Referral code not found on this device.";if(owner[0]===key)return $("authError").textContent="Self-referral is blocked.";if(db.referrals.some(x=>x.invitee===key))return $("authError").textContent="A referral was already used for this account."}const salt=randomId(),passwordHash=await hash(pass,salt),a={contact,ign,uid,passwordSalt:salt,passwordHash,referralCode:codeFor(),appliedCode:ref,balance:ref?db.welcomeBonus:0,transactions:[],matches:[],wins:0,earnings:0,notifications:[]};if(ref){tx(a,{type:"bonus",amount:db.welcomeBonus,status:"credited",detail:"Welcome referral bonus"});db.referrals.push({id:randomId(),referrer:owner[0],invitee:key,code:ref,status:"waiting_match",amount:db.referrerBonus,date:new Date().toISOString()})}db.accounts[key]=a;accountId=key;localStorage.setItem(SESSION,key);save();boot();return}
+const a=db.accounts[key];if(!a)return $("authError").textContent="Account not found. Register first.";if(await hash(pass,a.passwordSalt)!==a.passwordHash)return $("authError").textContent="Incorrect password.";accountId=key;localStorage.setItem(SESSION,key);boot()});
+document.querySelectorAll("[data-page]").forEach(x=>x.onclick=()=>setPage(x.dataset.page));document.querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>setPage(x.dataset.go));$("openSettings").onclick=()=>setPage("settings");
+$("bundlePrev").onclick=()=> $("bundleRail").scrollBy({left:-340,behavior:"smooth"});$("bundleNext").onclick=()=> $("bundleRail").scrollBy({left:340,behavior:"smooth"});
+$("matchList").onclick=e=>{const b=e.target.closest("[data-join]");if(!b)return;const m=db.matches.find(x=>x.id===b.dataset.join);if(!m||m.status!=="Open")return toast("Match is not open.");if(user.balance<m.entry)return toast("Insufficient wallet balance.");if(!confirm(`Join ${m.name} for ${money(m.entry)}?`))return;user.balance-=m.entry;user.matches.push({id:randomId(),matchId:m.id,name:m.name,entry:m.entry,winnings:0,status:"Joined",date:new Date().toISOString(),roomId:m.roomId,roomPassword:m.roomPassword});tx(user,{type:"entry",amount:m.entry,status:"paid",detail:`Entry fee: ${m.name}`});const r=db.referrals.find(x=>x.invitee===accountId&&x.status==="waiting_match");if(m.entry>0&&r){r.status="pending";r.date=new Date().toISOString();r.amount=db.referrerBonus;const owner=db.accounts[r.referrer];owner.notifications.push({text:`Referral reward ${money(r.amount)} pending review.`,read:false})}save();render();toast(m.roomId?`Joined. Room ${m.roomId}, password ${m.roomPassword||"—"}`:"Joined. Room details will appear when set.")};
+$("applyCodeForm").onsubmit=e=>{e.preventDefault();const c=$("applyCode").value.trim().toUpperCase();if(!/^PP-[A-Z0-9]{4}$/.test(c))return toast("Use PP-XXXX referral format.");if(c===user.referralCode)return toast("Self-referral blocked.");if(user.appliedCode||user.matches.length)return toast("Only one referral before your first match.");const o=refOwner(c);if(!o)return toast("Code not found on this device.");if(o[0]===accountId||db.referrals.some(x=>x.invitee===accountId))return toast("Duplicate/self referral blocked.");user.appliedCode=c;user.balance+=db.welcomeBonus;tx(user,{type:"bonus",amount:db.welcomeBonus,status:"credited",detail:"Welcome referral bonus"});db.referrals.push({id:randomId(),referrer:o[0],invitee:accountId,code:c,status:"waiting_match",amount:db.referrerBonus,date:new Date().toISOString()});save();render();toast(`${money(db.welcomeBonus)} local welcome bonus added.`)};
+$("depositForm").onsubmit=e=>{e.preventDefault();const amount=Number($("depositAmount").value),utr=$("depositUtr").value.trim();if(!Number.isInteger(amount)||amount<1||!/^[0-9]{12}$/.test(utr))return toast("Enter amount and exactly 12 numeric UTR digits.");if(db.deposits.some(x=>x.utr===utr))return toast("UTR already submitted on this device.");db.deposits.push({id:randomId(),account:accountId,amount,utr,status:"pending",date:new Date().toISOString()});tx(user,{type:"deposit",amount,utr,status:"pending verification",detail:"Awaiting independent review"});save();render();e.currentTarget.reset();toast("Saved pending review; no automatic wallet credit.")};
+$("copyUpi").onclick=async()=>toast(await copy(db.upi)?"UPI ID copied.":"Copy unavailable.");
+$("withdrawForm").onsubmit=e=>{e.preventDefault();const amount=Number($("withdrawAmount").value),upi=$("withdrawUpi").value.trim();if(!Number.isInteger(amount)||amount<1||amount>user.balance)return toast("Amount exceeds balance.");if(!/^[\w.-]+@[\w.-]+$/.test(upi))return toast("Enter valid UPI ID.");user.balance-=amount;db.withdrawals.push({id:randomId(),account:accountId,amount,upi,status:"pending",date:new Date().toISOString()});tx(user,{type:"withdrawal",amount,upi,status:"pending",detail:"Funds reserved pending review"});user.notifications.push({text:`Withdrawal ${money(amount)} submitted.`,read:false});save();render();$("withdrawDrawer").close();toast("Withdrawal request submitted.")};
+document.querySelector("[data-open-withdraw]").onclick=()=>{$("withdrawDrawer").showModal();renderHistory()};document.querySelectorAll("[data-close]").forEach(x=>x.onclick=()=>x.closest("dialog").close());
+$("copyReferral").onclick=$("profileCopy").onclick=async()=>toast(await copy(inviteUrl())?"Referral link copied.":"Copy unavailable.");
+const share=async()=>{if(navigator.share){try{return await navigator.share({title:"Power Play",text:`Join me on Power Play with code ${user.referralCode}`,url:inviteUrl()})}catch(e){if(e.name==="AbortError")return}}toast(await copy(inviteUrl())?"Invite link copied.":"Share unavailable.")};$("shareReferral").onclick=$("profileShare").onclick=share;
+$("editProfile").onclick=()=>{$("editIgn").value=user.ign;$("editUid").value=user.uid;$("profileDialog").showModal()};$("profileForm").onsubmit=e=>{e.preventDefault();if(!/^[0-9]{5,20}$/.test($("editUid").value))return toast("UID must be 5–20 digits.");user.ign=$("editIgn").value.trim();user.uid=$("editUid").value;save();render();$("profileDialog").close()};
+$("languageSelect").onchange=e=>{const hi=e.target.value==="hi",labels=hi?["LOBBY","JAMA","PROFILE","SETTINGS","HISTORY","NIYAM"]:["LOBBY","DEPOSIT","PROFILE","SETTINGS","HISTORY","RULES"];document.querySelectorAll("[data-page]").forEach((b,i)=>b.textContent=labels[i]);toast(hi?"Hinglish labels selected.":"English labels selected.")};
+$("logoutButton").onclick=()=>{localStorage.removeItem(SESSION);accountId="";user=null;$("appShell").hidden=true;$("authScreen").hidden=false;authModeSet("login");$("authForm").reset()};
+$("alertsButton").onclick=()=>{const n=user.notifications.filter(x=>!x.read);if(!n.length)return toast("No new notifications.");n.forEach(x=>x.read=true);save();render();toast(n[n.length-1].text)};
+$("adminOpen").onclick=()=>{setPage("admin");$("adminPanel").hidden=true;$("adminLock").hidden=false};
+$("adminPinForm").onsubmit=e=>{e.preventDefault();if($("adminPin").value!=="1234")return toast("Incorrect PIN.");$("adminPanel").hidden=false;$("adminLock").hidden=true;renderAdmin();toast("Admin unlocked (local demo).")};
+$("adminPanel").onclick=e=>{const b=e.target.closest("[data-action]");if(!b)return;const {action,id}=b.dataset;
+if(action==="edit-match"){const m=db.matches.find(x=>x.id===id);$("matchId").value=id;$("matchName").value=m.name;$("matchFee").value=m.entry;$("matchPrize").value=m.prize;$("roomId").value=m.roomId||"";$("roomPassword").value=m.roomPassword||"";$("matchStatus").value=m.status;return}
+if(action==="delete-match"){db.matches=db.matches.filter(x=>x.id!==id);save();render();return}
+if(action.includes("deposit")){const d=db.deposits.find(x=>x.id===id);if(!d||d.status!=="pending")return;d.status=action==="approve-deposit"?"approved":"rejected";const a=db.accounts[d.account],t=a?.transactions.find(x=>x.utr===d.utr);if(action==="approve-deposit"&&a){a.balance+=d.amount;if(t)t.status="approved · credited";a.notifications.push({text:`Deposit ${money(d.amount)} credited after manual review.`,read:false})}else if(t)t.status="rejected";save();render();toast("Deposit review saved.");return}
+if(action.includes("withdraw")){const w=db.withdrawals.find(x=>x.id===id);if(!w||w.status!=="pending")return;w.status=action==="approve-withdraw"?"approved":"rejected";const a=db.accounts[w.account],t=a?.transactions.find(x=>x.type==="withdrawal"&&x.upi===w.upi&&x.status==="pending");if(action==="reject-withdraw"&&a){a.balance+=w.amount;if(t)t.status="rejected · refunded"}else if(t)t.status="approved";a?.notifications.push({text:`Withdrawal ${w.status}.`,read:false});save();render();toast("Withdrawal review saved.");return}
+if(action.includes("referral")){const r=db.referrals.find(x=>x.id===id);if(!r||r.status!=="pending")return;r.status=action==="approve-referral"?"credited":"rejected";if(action==="approve-referral"){const a=db.accounts[r.referrer];a.balance+=r.amount;tx(a,{type:"bonus",amount:r.amount,status:"credited",detail:"Referral first-paid-match reward"});a.notifications.push({text:`Referral reward ${money(r.amount)} credited.`,read:false})}save();render();toast("Referral review saved.")}};
+$("matchForm").onsubmit=e=>{e.preventDefault();let m=db.matches.find(x=>x.id===$("matchId").value);if(!m){m={id:randomId(),mode:"Custom",slots:"Open"};db.matches.push(m)}Object.assign(m,{name:$("matchName").value.trim(),entry:Number($("matchFee").value),prize:Number($("matchPrize").value),roomId:$("roomId").value.trim(),roomPassword:$("roomPassword").value.trim(),status:$("matchStatus").value});const winner=norm($("matchWinner").value),amount=Number($("winnerAmount").value)||0;if(m.status==="Completed"&&winner&&db.accounts[winner]){const a=db.accounts[winner],joined=a.matches.find(x=>x.matchId===m.id);if(joined&&joined.status!=="Won"){joined.status="Won";joined.winnings=amount;a.wins++;a.earnings+=amount;a.balance+=amount;tx(a,{type:"winnings",amount,status:"credited",detail:`Won ${m.name}`});a.notifications.push({text:`${money(amount)} winnings credited.`,read:false})}}$("matchForm").reset();$("matchId").value="";save();render();toast("Match saved.")};
+$("upiForm").onsubmit=e=>{e.preventDefault();const v=$("upiEdit").value.trim();if(!/^[\w.-]+@[\w.-]+$/.test(v))return toast("Enter a valid UPI ID.");db.upi=v;save();render();toast("UPI ID updated; regenerate payment QR for this account.")};
+$("bonusForm").onsubmit=e=>{e.preventDefault();const w=Number($("welcomeBonus").value),r=Number($("referrerBonus").value);if(!Number.isInteger(w)||!Number.isInteger(r)||w<0||r<0)return toast("Bonuses must be non-negative whole rupees.");db.welcomeBonus=w;db.referrerBonus=r;save();toast("Bonus settings saved.")};
+let gesture=false;document.addEventListener("click",()=>{gesture=true;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;audio||=new A();if(audio.state==="suspended")audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type="triangle";o.frequency.value=560;g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.04,audio.currentTime+.015);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.09);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.1)}catch{}},{capture:true});
+if(document.documentElement.dataset.qr==="available")$("paymentQr").src="payment-qr.png";
+const referral=new URLSearchParams(location.search).get("ref");if(referral)$("registerReferral").value=referral.toUpperCase();save();boot();
+})();
+</script>
+</body>
 </html>

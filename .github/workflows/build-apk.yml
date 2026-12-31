@@ -35,12 +35,14 @@ jobs:
         run: |
           mkdir -p cap-app/www
           cp -R www/. cap-app/www/
+          test -s cap-app/www/index.html
+          test -s cap-app/www/logo.png
           qrencode -o cap-app/www/payment-qr.png -s 7 -m 2 'upi://pay?pa=7380689643@superyes&pn=Mr.%20AJAY%20KUMAR&cu=INR'
           sed -i 's/data-qr="unavailable"/data-qr="available"/' cap-app/www/index.html
           cd cap-app
           npm init -y
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
-          npx cap init "Power Play" "com.clasharena.app" --web-dir www
+          npx cap init "Power Play" "com.powerplay.app" --web-dir www
           npx cap add android
           python3 - <<'PY'
           from pathlib import Path
@@ -58,6 +60,12 @@ jobs:
           PY
           if [ -f ../www/logo.png ]; then
             sed -i 's/data-logo="unavailable"/data-logo="available"/' www/index.html
+            mkdir -p android/app/src/main/res/drawable
+            cat > android/app/src/main/res/drawable/ic_launcher_background.xml <<'EOF'
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#0D0D0F" />
+          </shape>
+          EOF
             for entry in "mdpi:48" "hdpi:72" "xhdpi:96" "xxhdpi:144" "xxxhdpi:192"; do
               density="${entry%%:*}"
               size="${entry##*:}"
@@ -74,7 +82,7 @@ jobs:
             for icon in ic_launcher ic_launcher_round; do
               cat > "android/app/src/main/res/mipmap-anydpi-v26/${icon}.xml" <<'EOF'
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-              <background android:drawable="@android:color/black" />
+              <background android:drawable="@drawable/ic_launcher_background" />
               <foreground android:drawable="@drawable/ic_launcher_foreground" />
           </adaptive-icon>
           EOF
