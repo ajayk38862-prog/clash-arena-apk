@@ -45,6 +45,7 @@ jobs:
           npx cap init "Power Play" "com.powerplay.app" --web-dir www
           npx cap add android
           python3 - <<'PY'
+          import re
           from pathlib import Path
           from xml.etree import ElementTree as ET
 
@@ -59,14 +60,14 @@ jobs:
           tree.write(strings, encoding="utf-8", xml_declaration=True)
 
           manifest = Path("android/app/src/main/AndroidManifest.xml")
-          tree = ET.parse(manifest)
-          application = tree.getroot().find("application")
-          if application is None:
-              raise SystemExit("Missing Android application element")
-          namespace = "{http://schemas.android.com/apk/res/android}"
-          application.set(namespace + "icon", "@mipmap/ic_launcher")
-          application.set(namespace + "roundIcon", "@mipmap/ic_launcher_round")
-          tree.write(manifest, encoding="utf-8", xml_declaration=True)
+          text = manifest.read_text()
+          for name, value in (("icon", "@mipmap/ic_launcher"), ("roundIcon", "@mipmap/ic_launcher_round")):
+              attr = f'android:{name}="{value}"'
+              if re.search(rf'android:{name}="[^"]*"', text):
+                  text = re.sub(rf'android:{name}="[^"]*"', attr, text, count=1)
+              else:
+                  text = re.sub(r"<application\b", f"<application {attr}", text, count=1)
+          manifest.write_text(text)
           PY
           if [ -f ../www/logo.png ]; then
             sed -i 's/data-logo="unavailable"/data-logo="available"/' www/index.html
